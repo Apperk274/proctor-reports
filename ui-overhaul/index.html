@@ -456,7 +456,7 @@ details.before[open] > summary { margin-bottom: 12px; }
       </div>
     </div>
     <nav class="toc" aria-label="Sections">
-      <a href="#summary">What changed</a><a href="#payday">Phase 1: Payday</a><a href="#home">Phase 2: Home</a><a href="#shop">Phase 3: Shop</a><a href="#words">Phase 4: Words</a><a href="#room">Phase 5: Room</a><a href="#finish">Phase 6: Finish</a><a href="#store-privacy">Store &amp; privacy</a><a href="#tablets">Tablets</a><a href="#gallery">Screens</a>
+      <a href="#summary">What changed</a><a href="#payday">Phase 1: Payday</a><a href="#home">Phase 2: Home</a><a href="#shop">Phase 3: Shop</a><a href="#words">Phase 4: Words</a><a href="#room">Phase 5: Room</a><a href="#finish">Phase 6: Finish</a><a href="#store-privacy">Store &amp; privacy</a><a href="#tablets">Tablets</a><a href="#safe-area">Safe area</a><a href="#gallery">Screens</a>
       <a href="#nav">Navigation</a><a href="#motion">Animation check</a><a href="#audit">Text audit</a><a href="#refs">References</a>
       <a href="#proposal">Proposal</a><a href="#plan">Phased plan</a>
     </nav>
@@ -801,6 +801,18 @@ details.before[open] > summary { margin-bottom: 12px; }
         <figcaption>On the A15, left to right: Career, × → hub, Shop, back → hub, Wardrobe, back → hub, Rules, × → hub,
           the gear's Settings, back → hub.</figcaption>
       </figure>
+
+      <h3 id="tile-names">The tiles' names line up in every language (release audit UI-7)</h3>
+      <p class="muted" style="max-width:80ch">Each tile shows a name, with its fact below it. A fact can wrap to two
+        lines, so every fact gets the height of the tallest one, and the names in a row stand on one line. A name
+        is one line that shrinks to fit its tile. At Large text a long name came out smaller than its neighbour's,
+        and because names are top-aligned it also sat lower: Portuguese "Guarda-roupa" against "Manual". Every name
+        now takes the size the tightest one needs (PR #44). A new test checks all 7 languages at Normal and Large on
+        a phone and a tablet: one baseline and one size for the names, and one starting line for the facts, in every
+        row. Only Portuguese at Large changes on screen. Russian, French and Japanese already lined up and are
+        pixel-identical before and after.</p>
+      <figure><img src="img/hub-align-1080x2340.jpg" alt="Hub tiles before and after at 1080 × 2340: Portuguese Large, where Guarda-roupa was larger than Manual and now matches it; Russian Large, French Large and Japanese, unchanged" loading="lazy" width="3844" height="480"><figcaption><b>1080 × 2340</b> · each pair before | after · Portuguese Large, Russian Large, French Large, Japanese</figcaption></figure>
+      <figure><img src="img/hub-align-1536x2048.jpg" alt="The same four pairs on a 1536 × 2048 tablet" loading="lazy" width="3468" height="480"><figcaption><b>1536 × 2048</b> · the same four pairs</figcaption></figure>
     </div>
   </section>
 
@@ -1848,10 +1860,42 @@ details.before[open] > summary { margin-bottom: 12px; }
           Normal and Large text, Russian and Japanese. 0 text overflow in any audit.</li>
         <li><b>Tests.</b> 1,308 layout and text-fit tests passed, 0 failed, including the new tablet layout tests.</li>
         <li><b>Captures.</b> 12 of 12 capture runs passed.</li>
-        <li><b>Known leftover.</b> Hub tile titles misalign when one tile's subtitle wraps (Russian at Large text). It
-          happens on phones too, so it is not a tablet issue; it is a follow-up to UI-7.</li>
+        <li><b>Hub tile names.</b> Tile names could sit off one line at Large text. This was not a tablet issue; it
+          is fixed for every device in PR #44 (<a href="#tile-names">before and after</a>).</li>
         <li><b>Status.</b> Merged in PR #36.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="safe-area">
+    <div class="section-head">
+      <span class="eyebrow">Devices · release audit ROOM-6 · PR #43</span>
+      <h2>Notches and the Dynamic Island hide nobody in the room</h2>
+      <p class="muted"><b>The question.</b> The exam camera frames the class inside fixed margins for the HUD: 10% at
+        the top and 11% at the bottom, measured on a 1080 × 2340 phone with no notch. A real phone moves the clock
+        bar down by its notch and the tool dock up by its home bar. Does anyone end up under them?</p>
+      <ul class="steps">
+        <li><b>Verdict: no.</b> On eight phone and tablet shapes, each with its real safe area, no student and no
+          desk lies under the clock bar, pause or the tool dock, in any of the eight schools' rooms. The framing is
+          unchanged.</li>
+        <li><b>Why.</b> With an iPhone notch or the Dynamic Island the clock bar reaches 12–13% down, deeper than
+          its margin. But a tall phone's framing is set by the room's width, so the class has height to spare, and
+          the extra depth falls on the back wall.</li>
+        <li><b>How it was checked.</b> For every shot the fixture reads where the HUD really ends on screen, and
+          tests each student's rendered body and every desk corner against it. The tool dock touches only the
+          supervisor's starting corner and the empty admission spot.</li>
+        <li><b>Kept as a check.</b> The capture fails if a student or a desk ever lies under the HUD. The same
+          safe-area simulation (it did not exist before) frames the App Store screenshots.</li>
+      </ul>
+    </div>
+    <div class="diag">
+      <p class="muted" style="max-width:80ch">Left to right: Galaxy A15 1080 × 2340 (waterdrop); punch-hole
+        1080 × 2400; iPhone notch 1170 × 2532; iPhone 16 Pro Max 1320 × 2868 (Dynamic Island and home bar); tall
+        1080 × 2520; small 720 × 1600; 9.7" iPad 1536 × 2048; 12.9" iPad Pro 2048 × 2732. Developer controls off.
+        Scroll each row sideways.</p>
+      <figure><div class="tabrow"><img src="img/safe-room-national.jpg" alt="The National exam hall, the biggest room, on eight phone and tablet shapes with their safe areas; the clock bar sits over the back wall on each" loading="lazy" width="3031" height="700"></div><figcaption><b>The biggest room</b> (National exam centre), on each shape</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/safe-room-elite.jpg" alt="Kingsley Academy's room, five rows deep, on the same eight shapes" loading="lazy" width="3031" height="700"></div><figcaption><b>The deepest room</b> (Kingsley Academy, five rows)</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/safe-door.jpg" alt="The door as the first person walks in, on the same eight shapes; the person and the door are in view above the admission card each time" loading="lazy" width="3031" height="700"></div><figcaption><b>The door</b>, as the first person walks in</figcaption></figure>
     </div>
   </section>
 

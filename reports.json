@@ -31,6 +31,12 @@
   ],
   "reports": [
     {
+      "slug": "app-store-screenshots",
+      "title": "App Store Screenshots",
+      "category": "look-and-feel",
+      "summary": "The App Store set at 1320 × 2868 with the iPhone's Dynamic Island, in seven languages, plus a review screenshot for each of the 13 in-app purchases."
+    },
+    {
       "slug": "overnight-art-2026-11-26",
       "title": "Overnight Art, 26 November",
       "category": "classroom",
@@ -82,7 +88,7 @@
       "slug": "ui-overhaul",
       "title": "UI Overhaul",
       "category": "look-and-feel",
-      "summary": "Every screen redesigned: gold-coin paydays, a tile hub, one-sentence cards, a store laid out where a player looks, and tablets that show the phone layout centred (PR #36)."
+      "summary": "Every screen redesigned: gold-coin paydays, a tile hub, one-sentence cards, a store laid out where a player looks, tablets in a centred column, and notched phones checked."
     },
     {
       "slug": "light-theme",
@@ -208,7 +214,7 @@
       "slug": "release-audit",
       "title": "Release Audit",
       "category": "development",
-      "summary": "The pre-release audit of nine features: 62 findings, 59 fixed across eight PRs, the owner's product decisions, a green release gate, the download size and what is still open."
+      "summary": "The pre-release audit: 62 findings, 59 fixed, two kept by decision and the safe area checked, plus the owner's decisions and what is still open."
     }
   ],
   "redirects": [

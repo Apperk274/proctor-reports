@@ -132,7 +132,7 @@ td .sev, td .status { display: inline-block; }
 
   <section class="summary">
     <h2>Summary</h2>
-    <p><b>59 of 62 findings are fixed or changed as decided.</b> Two were kept as they are by the owner's decision, and one safe-area question is unverified.
+    <p><b>All 62 findings are dealt with.</b> 59 are fixed or changed as decided, and two were kept as they are by the owner's decision. The safe-area question (ROOM-6) was checked on eight phone and tablet shapes and is not a problem (<a href="../ui-overhaul/#safe-area">captures</a>).
       Refunded packs are now taken back (PAY-9, PR #40). The tablet layout is fixed and merged in PR #36 (<a href="../ui-overhaul/#tablets">tablet screenshots</a>). The four high findings (the exam clock drift, Back closing the app,
       bought coins lost on Replace, and review cards that always said "No finding") are fixed and checked.</p>
     <ul>
@@ -369,7 +369,7 @@ td .sev, td .status { display: inline-block; }
           <tr><td class="id">ROOM-3</td><td><span class="sev sev-pol">polish</span></td><td>The phone buzz looped behind Settings, Store and Ledger.</td><td>Paused while the room is covered.</td></tr>
           <tr><td class="id">ROOM-4</td><td><span class="sev sev-pol">polish</span></td><td>Flag textures were never freed.</td><td>Freed when the flag changes.</td></tr>
           <tr><td class="id">ROOM-5</td><td><span class="sev sev-low">low</span></td><td>A resume could step the frame rate down for the session.</td><td>Resume is excused like a loading frame.</td></tr>
-          <tr><td class="id">UI-7</td><td><span class="sev sev-pol">polish</span></td><td>Hub tile titles misaligned when one wrapped.</td><td>Facts share one height.</td></tr>
+          <tr><td class="id">UI-7</td><td><span class="sev sev-pol">polish</span></td><td>Hub tile titles misaligned when one wrapped.</td><td>Facts share one height; since PR #44 (open), names share one size too, which fixes Portuguese at Large text (<a href="../ui-overhaul/#tile-names">before and after</a>).</td></tr>
           <tr><td class="id">UI-8</td><td><span class="sev sev-pol">polish</span></td><td>The exam number wrapped alone onto a line.</td><td>No-break space.</td></tr>
           <tr><td class="id">UI-9</td><td><span class="sev sev-pol">polish</span></td><td>Theme leftovers; the inspection row cut "Confiscate".</td><td>Theme roles; the row spans the screen.</td></tr>
           <tr><td class="id">ADM-8</td><td><span class="sev sev-low">doc</span></td><td>Two design docs out of date.</td><td>Updated.</td></tr>
@@ -410,7 +410,7 @@ td .sev, td .status { display: inline-block; }
         <tbody>
           <tr><td class="id">SIM-7</td><td>Seizing a permitted sheet can still be "Well handled"; the cost is a later complaint.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">ADM-5</td><td>Rule-based Turkish name typos; a curated list would rename people in existing careers.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
-          <tr><td class="id">ROOM-6</td><td>Camera HUD margins are fixed fractions, not the real safe area.</td><td><span class="status st-open">unverified</span></td></tr>
+          <tr><td class="id">ROOM-6</td><td>Camera HUD margins are fixed fractions, not the real safe area. Checked with real safe areas (notch, punch-hole, Dynamic Island, home bar) on eight shapes: no student or desk is ever under the HUD (<a href="../ui-overhaul/#safe-area">captures</a>; check kept in PR #43).</td><td><span class="status st-fixed">checked, no issue</span></td></tr>
         </tbody>
       </table></div>
     </div>
@@ -539,7 +539,6 @@ td .sev, td .status { display: inline-block; }
       <div class="card"><span class="status st-open">before launch</span><h3>Native-speaker checks</h3><p>The new and reworded text in all 7 languages: review findings, "turned away" lines, the privacy wording, the empty-room text and the Handbook rows.</p></div>
       <div class="card"><span class="status st-open">before launch</span><h3>Website privacy wording</h3><p>The privacy policy on pencilsdowngame.com still needs the in-game wording: tied to a random app ID, no name, no ads. Waiting for the owner's OK.</p></div>
       <div class="card"><span class="status st-open">before launch</span><h3>iOS revenue in Analytics</h3><p>With our own event carrying no price, Firebase's automatic purchase event must log iOS revenue. Unverified: check with a sandbox purchase.</p></div>
-      <div class="card"><span class="status st-open">unverified</span><h3>Camera safe area</h3><p>The room camera's HUD margins are fixed fractions, not the device's real safe area (ROOM-6). Not seen to cause a problem.</p></div>
     </div>
   </section>
 </div>

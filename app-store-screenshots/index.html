@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Store Screenshots</title>
+<meta name="description" content="The App Store screenshot set at 1320 × 2868 with the Dynamic Island in seven languages, and a review screenshot for each of the 13 in-app purchases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eef2f3; --surface: #ffffff; --ink: #152024; --muted: #56666c; --line: #d3dcdf;
+  --accent: #0f766e; --accent-soft: #d6efec; --warn: #9a3412; --warn-soft: #fde8dc;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1416; --surface: #162023; --ink: #e4ecee; --muted: #94a5ab; --line: #28353a;
+    --accent: #3fb8ae; --accent-soft: #163b38; --warn: #f0a27a; --warn-soft: #3a2218; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1416; --surface: #162023; --ink: #e4ecee; --muted: #94a5ab; --line: #28353a;
+  --accent: #3fb8ae; --accent-soft: #163b38; --warn: #f0a27a; --warn-soft: #3a2218; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 0 56px; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent); }
+.back { justify-self: start; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-radius: 3px; }
+.back:hover { text-decoration: underline; }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+header { padding-block: 40px 0; display: grid; gap: 16px; }
+.lede { color: var(--muted); font-size: 1.1rem; }
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 6px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.concept-top { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; align-items: center; }
+.concept-top img { width: 160px; border-radius: 28px; }
+.concept .shot { background: #0b1220; border-radius: 8px; overflow: hidden; }
+.concept .shot img { border-radius: 0; width: 100%; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); }
+.tag.cur { background: var(--line); color: var(--muted); }
+.tag.rec { background: var(--accent); color: var(--surface); }
+.tag.fav { background: var(--warn-soft); color: var(--warn); }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; }
+.item .shot { background: #0b1220; border-radius: 8px; overflow: hidden; }
+.item .shot img { border-radius: 0; width: 100%; }
+.verdict { border-left: 3px solid var(--accent); padding-left: 12px; max-width: 80ch; color: var(--muted); }
+.verdict b { color: var(--ink); }
+.next { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 80ch; }
+.next li { color: var(--muted); }
+.next b { color: var(--ink); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.card p { font-size: 0.95rem; color: var(--muted); }
+.card .big { font-family: var(--display); font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.phones img { border-radius: 10px; border: 1px solid var(--line); }
+.read { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; color: var(--muted); }
+.read b { color: var(--ink); }
+@media (max-width: 560px) { .concept-top { grid-template-columns: 1fr; } }
+
+.phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.phones figure { margin: 0; display: grid; gap: 6px; }
+.phones img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+.phones figcaption { font-size: 0.85rem; color: var(--muted); }
+.phones figcaption code { font-size: 0.75rem; }
+.strip { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #0b1020; }
+.strip img { display: block; height: min(420px, 60vh); width: auto; max-width: none; border-radius: 0; }
+figure { margin: 0; display: grid; gap: 6px; }
+figcaption { color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← All reports</a>
+    <span class="eyebrow">Release · iOS · store listing</span>
+    <h1>App Store Screenshots</h1>
+    <p class="lede">The screenshot set for the App Store at the size App Store Connect requires, in all seven languages,
+      and one review screenshot for each in-app purchase. The images below are downscaled; the full-size files are
+      kept outside the game repo with a README.</p>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>How they were made</h2></div>
+    <ul class="read">
+      <li><b>1320 × 2868 portrait,</b> the 6.9-inch iPhone size (iPhone 16 Pro Max). PNG, no transparency.</li>
+      <li><b>The phone's real safe area,</b> simulated: the Dynamic Island's 62 pt at the top and the home bar's 34 pt at
+        the bottom. The status bar and the clock sit where they do on that phone. It is the same simulation used to
+        check the exam camera on notched phones (<a href="../ui-overhaul/#safe-area">UI Overhaul, Safe area</a>).</li>
+      <li><b>A demo career built in code:</b> Kingsley Academy, reputation 70, the Supporter look worn. Dark theme,
+        Normal text, developer controls off, and the catalogue's prices ($0.99 to $4.99) rather than the editor store's
+        "(dev)" prices.</li>
+      <li><b>Checked by eye and by the fixture:</b> no developer-only button or text, and no text cut or overflowing.
+        The Wardrobe, Career and Shop lists scroll, so their last row meets the bottom edge as it does on a phone.</li>
+      <li><b>Same set as the Play screenshots:</b> the same 13 shots, now with the iPhone's size and safe area.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>English</h2>
+      <p class="muted">A suggested App Store order (up to 10): exam room, Home, the envelope, the action card, payday,
+        Career, Wardrobe, Shop Packs, the classroom, the launch screen.</p></div>
+    <div class="phones">
+<figure><img src="img/en-01-title.jpg" alt="English App Store screenshot: Launch screen" loading="lazy" width="400" height="869"><figcaption>Launch screen</figcaption></figure>
+<figure><img src="img/en-02-hub.jpg" alt="English App Store screenshot: Home" loading="lazy" width="400" height="869"><figcaption>Home</figcaption></figure>
+<figure><img src="img/en-03-exam.jpg" alt="English App Store screenshot: The exam room" loading="lazy" width="400" height="869"><figcaption>The exam room</figcaption></figure>
+<figure><img src="img/en-04-inspect.jpg" alt="English App Store screenshot: Walking up to a candidate" loading="lazy" width="400" height="869"><figcaption>Walking up to a candidate</figcaption></figure>
+<figure><img src="img/en-04b-inspect-observed.jpg" alt="English App Store screenshot: Watching closely" loading="lazy" width="400" height="869"><figcaption>Watching closely</figcaption></figure>
+<figure><img src="img/en-05-event-bribe.jpg" alt="English App Store screenshot: A parent’s envelope" loading="lazy" width="400" height="869"><figcaption>A parent’s envelope</figcaption></figure>
+<figure><img src="img/en-06-payday.jpg" alt="English App Store screenshot: Payday" loading="lazy" width="400" height="869"><figcaption>Payday</figcaption></figure>
+<figure><img src="img/en-07-shop-packs.jpg" alt="English App Store screenshot: Shop, Packs" loading="lazy" width="400" height="869"><figcaption>Shop, Packs</figcaption></figure>
+<figure><img src="img/en-07b-shop-coins.jpg" alt="English App Store screenshot: Shop, Coins" loading="lazy" width="400" height="869"><figcaption>Shop, Coins</figcaption></figure>
+<figure><img src="img/en-08-wardrobe.jpg" alt="English App Store screenshot: Wardrobe" loading="lazy" width="400" height="869"><figcaption>Wardrobe</figcaption></figure>
+<figure><img src="img/en-08b-wardrobe-badges.jpg" alt="English App Store screenshot: Wardrobe, Badges" loading="lazy" width="400" height="869"><figcaption>Wardrobe, Badges</figcaption></figure>
+<figure><img src="img/en-09-career.jpg" alt="English App Store screenshot: Career" loading="lazy" width="400" height="869"><figcaption>Career</figcaption></figure>
+<figure><img src="img/en-10-classroom-tr-flag.jpg" alt="English App Store screenshot: Classroom, Turkish exam names" loading="lazy" width="400" height="869"><figcaption>Classroom, Turkish exam names</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>The other six languages</h2><p class="muted">Scroll each row sideways.</p></div>
+<figure><div class="strip"><img src="img/strip-es.jpg" alt="The 13 App Store screenshots in Spanish" loading="lazy" width="3942" height="640"></div><figcaption><b>Spanish</b> · the same 13 shots</figcaption></figure>
+<figure><div class="strip"><img src="img/strip-fr.jpg" alt="The 13 App Store screenshots in French" loading="lazy" width="3942" height="640"></div><figcaption><b>French</b> · the same 13 shots</figcaption></figure>
+<figure><div class="strip"><img src="img/strip-ja.jpg" alt="The 13 App Store screenshots in Japanese" loading="lazy" width="3942" height="640"></div><figcaption><b>Japanese</b> · the same 13 shots</figcaption></figure>
+<figure><div class="strip"><img src="img/strip-pt-BR.jpg" alt="The 13 App Store screenshots in Portuguese (Brazil)" loading="lazy" width="3942" height="640"></div><figcaption><b>Portuguese (Brazil)</b> · the same 13 shots</figcaption></figure>
+<figure><div class="strip"><img src="img/strip-ru.jpg" alt="The 13 App Store screenshots in Russian" loading="lazy" width="3942" height="640"></div><figcaption><b>Russian</b> · the same 13 shots</figcaption></figure>
+<figure><div class="strip"><img src="img/strip-tr.jpg" alt="The 13 App Store screenshots in Turkish" loading="lazy" width="3942" height="640"></div><figcaption><b>Turkish</b> · the same 13 shots</figcaption></figure>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>In-app purchase review screenshots</h2>
+      <p class="muted">App Store review asks for a screenshot of each purchase as it appears in the app. Each shot
+        shows the Shop with that product selected and its sheet open: what it contains and its Buy button. English,
+        1320 × 2868. Thirteen products: the Supervisor Style and Supporter packs, eight country packs and three coin
+        packs.</p></div>
+    <div class="phones">
+<figure><img src="img/iap-coins_large.jpg" alt="Review screenshot for coins_large: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>coins_large</code></figcaption></figure>
+<figure><img src="img/iap-coins_medium.jpg" alt="Review screenshot for coins_medium: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>coins_medium</code></figcaption></figure>
+<figure><img src="img/iap-coins_small.jpg" alt="Review screenshot for coins_small: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>coins_small</code></figcaption></figure>
+<figure><img src="img/iap-cosmetic_pack_style.jpg" alt="Review screenshot for cosmetic_pack_style: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>cosmetic_pack_style</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_br.jpg" alt="Review screenshot for country_pack_br: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_br</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_es.jpg" alt="Review screenshot for country_pack_es: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_es</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_fr.jpg" alt="Review screenshot for country_pack_fr: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_fr</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_jp.jpg" alt="Review screenshot for country_pack_jp: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_jp</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_ru.jpg" alt="Review screenshot for country_pack_ru: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_ru</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_tr.jpg" alt="Review screenshot for country_pack_tr: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_tr</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_uk.jpg" alt="Review screenshot for country_pack_uk: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_uk</code></figcaption></figure>
+<figure><img src="img/iap-country_pack_us.jpg" alt="Review screenshot for country_pack_us: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>country_pack_us</code></figcaption></figure>
+<figure><img src="img/iap-supporter_pack.jpg" alt="Review screenshot for supporter_pack: the Shop with this product selected and its sheet open" loading="lazy" width="400" height="869"><figcaption><code>supporter_pack</code></figcaption></figure>
+    </div>
+  </section>
+</div>
+</body>
+</html>

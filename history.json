@@ -1,4 +1,7 @@
 [
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "app-store-screenshots", "change": "Added the App Store screenshots at 1320 × 2868 in seven languages and the 13 in-app purchase review screenshots."},
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "Added the Safe area section (no student hidden on notched phones) and the hub tile names lining up in every language."},
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "Marked ROOM-6 checked with no issue and noted the UI-7 follow-up in PR #44."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "PAY-9 is fixed for packs in PR #40, so 59 of 62 findings are fixed; added the download size and a post-merge check of PRs #38 to #40."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "The tablet layout is now merged in PR #36."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "UI-6 is fixed and merged in PR #36, so 58 of 62 findings are fixed, with a note on two capture-only issues fixed in PR #37."},
