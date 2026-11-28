@@ -426,6 +426,8 @@ footer { color: var(--muted); font-size: .88rem; display: grid; gap: 8px; }
 .pair figure { margin: 0; display: grid; gap: 4px; }
 .pair img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .pair figcaption { font-size: .78rem; color: var(--muted); }
+.tabrow { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #0b1020; }
+.tabrow img { display: block; height: min(420px, 60vh); width: auto; max-width: none; border: 0 !important; border-radius: 0 !important; }
 details.before { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; }
 details.before > summary { cursor: pointer; font-weight: 600; color: var(--muted); }
 details.before[open] > summary { margin-bottom: 12px; }
@@ -454,7 +456,7 @@ details.before[open] > summary { margin-bottom: 12px; }
       </div>
     </div>
     <nav class="toc" aria-label="Sections">
-      <a href="#summary">What changed</a><a href="#payday">Phase 1: Payday</a><a href="#home">Phase 2: Home</a><a href="#shop">Phase 3: Shop</a><a href="#words">Phase 4: Words</a><a href="#room">Phase 5: Room</a><a href="#finish">Phase 6: Finish</a><a href="#store-privacy">Store &amp; privacy</a><a href="#gallery">Screens</a>
+      <a href="#summary">What changed</a><a href="#payday">Phase 1: Payday</a><a href="#home">Phase 2: Home</a><a href="#shop">Phase 3: Shop</a><a href="#words">Phase 4: Words</a><a href="#room">Phase 5: Room</a><a href="#finish">Phase 6: Finish</a><a href="#store-privacy">Store &amp; privacy</a><a href="#tablets">Tablets</a><a href="#gallery">Screens</a>
       <a href="#nav">Navigation</a><a href="#motion">Animation check</a><a href="#audit">Text audit</a><a href="#refs">References</a>
       <a href="#proposal">Proposal</a><a href="#plan">Phased plan</a>
     </nav>
@@ -1792,6 +1794,64 @@ details.before[open] > summary { margin-bottom: 12px; }
         <figure><img src="img/m135-tr-light-17-settings-privacy.jpg" alt="Settings, Turkish, Light: Privacy toggle, Purchases → Restore" loading="lazy" width="432" height="936"><figcaption><b>Settings</b>Privacy toggle, Purchases → Restore</figcaption></figure>
         <figure><img src="img/m135-tr-light-18-privacy-card.jpg" alt="Privacy card, Turkish, Light: Allow and No thanks weigh the same" loading="lazy" width="432" height="936"><figcaption><b>Privacy card</b>Allow and No thanks weigh the same</figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <section id="tablets">
+    <div class="section-head">
+      <span class="eyebrow">Tablets · release audit UI-6 · PR #36 open, awaiting the owner's OK to merge</span>
+      <h2>Tablets show the phone layout, centred, with the room behind it</h2>
+      <p class="muted"><b>The problem.</b> The layout scaled by width. A 4:3 tablet such as a 1536 × 2048 iPad therefore
+        got only about 1440 units of height instead of 1920. Every screen looked like a squashed phone: the hub's school
+        picture became a strip, cards and type were huge, and the admission card covered the room.</p>
+      <ul class="steps">
+        <li><b>Scale by height on wide screens.</b> Any screen wider than the phone shape (1080 : 1920) matches height,
+          so the canvas is always 1920 units tall. Phones still match width.</li>
+        <li><b>A centred 1080-unit content column.</b> The screen's content sits in a column as wide as the reference
+          phone, so a tablet shows exactly the layout that was tested on phones. No screen needed its own change.</li>
+        <li><b>Edges still bleed.</b> Screen backgrounds, the top bar with its hairline and the modal and inspection
+          scrims reach the screen's edges; the 3D room fills the whole screen behind the column.</li>
+        <li><b>Portrait only.</b> The game does not rotate, so there is no landscape layout.</li>
+      </ul>
+    </div>
+    <div class="diag">
+      <h3>Before and after on a 1536 × 2048 iPad (4:3)</h3>
+      <p class="muted" style="max-width:80ch">Each screen is shown twice: before on the left, after on the right. Dark, Normal text.</p>
+      <figure><img src="img/tab-hub-door.jpg" alt="Hub before: a short school picture and very large tiles; hub after: a full school picture, Start exam and four tiles in the centre column. Door before: the admission card covers almost all the room; door after: the room shows above a smaller card" loading="lazy" width="2400" height="806"><figcaption><b>Hub and door.</b> The school picture is a picture again, and the room shows above the admission card.</figcaption></figure>
+      <figure><img src="img/tab-exam-result.jpg" alt="The exam room before and after with the clock and dock at phone size; the result card before, huge, and after, at phone proportions with the dark ground around it" loading="lazy" width="2400" height="806"><figcaption><b>Exam and result.</b> The clock bar and dock take the same share of the screen as on a phone; the result card keeps phone proportions.</figcaption></figure>
+      <figure><img src="img/tab-store-wardrobe.jpg" alt="Shop and Wardrobe before, with two huge tiles per row, and after, with phone-sized tiles in the centre column" loading="lazy" width="2400" height="806"><figcaption><b>Shop and Wardrobe.</b> Phone-sized tiles; the Wardrobe shows three tops per row again.</figcaption></figure>
+      <figure><img src="img/tab-settings-handbook-career.jpg" alt="Settings, Handbook and Career, each before and after; after fits more rows at phone size" loading="lazy" width="3000" height="672"><figcaption><b>Settings, Handbook and Career.</b> The same rows as on a phone, with the ground edge to edge.</figcaption></figure>
+      <figure><img src="img/tab-events-title.jpg" alt="An event card, the two-offer card and the title, each before and after" loading="lazy" width="3000" height="672"><figcaption><b>Event, offer and title.</b> Cards float in the column with the ground or room either side.</figcaption></figure>
+
+      <h3>Other tablet shapes, after</h3>
+      <p class="muted" style="max-width:80ch">Hub, door, room, result, an event, Shop, Wardrobe, Settings, Handbook and
+        Career on each shape. Scroll each row sideways.</p>
+      <figure><div class="tabrow"><img src="img/tab-after-1600x2400-dark.jpg" alt="Ten screens at 1600 × 2400, Dark" loading="lazy" width="4233" height="640"></div><figcaption><b>1600 × 2400</b> · Dark · Normal text</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/tab-after-2048x2732-light.jpg" alt="Ten screens at 2048 × 2732, Light" loading="lazy" width="4749" height="640"></div><figcaption><b>2048 × 2732</b> (12.9-inch iPad) · Light · Normal text</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/tab-after-1668x2388-dark-large.jpg" alt="Ten screens at 1668 × 2388, Dark, Large text" loading="lazy" width="4428" height="640"></div><figcaption><b>1668 × 2388</b> · Dark · Large text</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/tab-after-ru-1536x2048-large.jpg" alt="Ten screens in Russian at 1536 × 2048, Dark, Large text" loading="lazy" width="4757" height="640"></div><figcaption><b>Russian</b> · 1536 × 2048 · Dark · Large text</figcaption></figure>
+      <figure><div class="tabrow"><img src="img/tab-after-ja-2048x2732.jpg" alt="Ten screens in Japanese at 2048 × 2732, Dark" loading="lazy" width="4749" height="640"></div><figcaption><b>Japanese</b> · 2048 × 2732 · Dark · Normal text</figcaption></figure>
+
+      <h3>Phones are unchanged</h3>
+      <p class="muted" style="max-width:80ch">On a phone the scaler still matches width through the same arithmetic, and the
+        column has nothing to inset. Every screen was captured on main and on the branch and pixel-diffed. At 1080 × 2520,
+        43 of 68 screens are identical. The capture walk is not deterministic (the room animates and career events are
+        random), so main captured twice also differs; every branch difference is within that main-against-main noise.
+        Each pair below is main on the left, the branch on the right.</p>
+      <figure><img src="img/tab-phone-1080x1920.jpg" alt="Hub, door, Settings and an event at 1080 × 1920, main beside branch, the same" loading="lazy" width="2400" height="536"><figcaption><b>1080 × 1920</b> · main | branch</figcaption></figure>
+      <figure><img src="img/tab-phone-1080x2340.jpg" alt="Hub, door, Settings and an event at 1080 × 2340, main beside branch; the candidate count and room differ from run to run" loading="lazy" width="2400" height="651"><figcaption><b>1080 × 2340</b> (Galaxy A15) · main | branch · the candidate count and room differ from run to run, as they do between two runs of main</figcaption></figure>
+      <figure><img src="img/tab-phone-1080x2520.jpg" alt="Hub, door, Settings and an event at 1080 × 2520, main beside branch, the same" loading="lazy" width="2400" height="701"><figcaption><b>1080 × 2520</b> · main | branch</figcaption></figure>
+
+      <h3>Checked</h3>
+      <ul class="steps">
+        <li><b>Shapes.</b> Four tablet shapes (1536 × 2048, 1600 × 2400, 1668 × 2388, 2048 × 2732), Dark and Light,
+          Normal and Large text, Russian and Japanese. 0 text overflow in any audit.</li>
+        <li><b>Tests.</b> 1,308 layout and text-fit tests passed, 0 failed, including the new tablet layout tests.</li>
+        <li><b>Captures.</b> 12 of 12 capture runs passed.</li>
+        <li><b>Known leftover.</b> Hub tile titles misalign when one tile's subtitle wraps (Russian at Large text). It
+          happens on phones too, so it is not a tablet issue; it is a follow-up to UI-7.</li>
+        <li><b>Status.</b> PR #36 is open, awaiting the owner's OK to merge.</li>
+      </ul>
     </div>
   </section>
 
