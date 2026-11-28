@@ -125,18 +125,19 @@ td .sev, td .status { display: inline-block; }
       <a href="#fixed">All fixes</a>
       <a href="#decisions">Product decisions</a>
       <a href="#gate">Release gate</a>
+      <a href="#size">Download size</a>
       <a href="#open">Still open</a>
     </nav>
   </header>
 
   <section class="summary">
     <h2>Summary</h2>
-    <p><b>58 of 62 findings are fixed or changed as decided.</b> Three were kept as they are by the owner's decision, and one safe-area question is unverified.
-      The tablet layout is fixed and merged in PR #36 (<a href="../ui-overhaul/#tablets">tablet screenshots</a>). The four high findings (the exam clock drift, Back closing the app,
+    <p><b>59 of 62 findings are fixed or changed as decided.</b> Two were kept as they are by the owner's decision, and one safe-area question is unverified.
+      Refunded packs are now taken back (PAY-9, PR #40). The tablet layout is fixed and merged in PR #36 (<a href="../ui-overhaul/#tablets">tablet screenshots</a>). The four high findings (the exam clock drift, Back closing the app,
       bought coins lost on Replace, and review cards that always said "No finding") are fixed and checked.</p>
     <ul>
       <li><b>Six fix groups, six PRs (#23–#28), plus a release-gate PR (#29)</b> that ran the full test suite on the combined fixes and fixed the two failures it found.</li>
-      <li><b>Full suite green:</b> EditMode 4315 passed, 0 failed; PlayMode 115 passed, 0 failed; 3 of 3 screen captures.</li>
+      <li><b>Full suite green:</b> EditMode 4460 passed, 0 failed on main after PRs #38–#40; PlayMode 115 passed, 0 failed at the release gate; 3 of 3 screen captures.</li>
       <li><b>Checked on a Galaxy A15:</b> Back after Home, a mid-exam resume at the same clock, the sliders, the store without the Regional pack, the new Handbook rows and a steady 45 fps.</li>
       <li><b>Still open before launch:</b> the 13 store products in both consoles, native-speaker checks, the website privacy wording and an iOS revenue check.</li>
     </ul>
@@ -262,7 +263,7 @@ td .sev, td .status { display: inline-block; }
 
   <section id="fixed">
     <h2>All fixes, by group</h2>
-    <p class="muted">The fixes went out in six groups, two at a time (one per Unity worktree), and the tablet layout followed in PR #36. Each group branched from the latest main, ran the tests for
+    <p class="muted">The fixes went out in six groups, two at a time (one per Unity worktree), the tablet layout followed in PR #36 and refunded packs in PR #40. Each group branched from the latest main, ran the tests for
       what it touched, and was reviewed and merged as its own PR.</p>
 
     <div class="group">
@@ -391,11 +392,22 @@ td .sev, td .status { display: inline-block; }
     </div>
 
     <div class="group">
+      <h3>Refunded packs <span class="pr">PR #40</span></h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>ID</th><th>Severity</th><th>Was</th><th>Now</th></tr></thead>
+        <tbody>
+          <tr><td class="id">PAY-9</td><td><span class="sev sev-low">low</span></td><td>Refunds and chargebacks were never revoked.</td><td>A refunded pack is taken back after two complete store checks that both miss it, in different sessions at least 24 h apart. Coin packs are not affected.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">The pack goes quietly: no message, and only the looks that pack alone gave are taken off (a worn top falls back to the issued shirt).
+        Buying it again, Restore purchases or a later check that lists it gives it back. Checks are skipped while a purchase or Restore is under way.</p>
+    </div>
+
+    <div class="group">
       <h3>Not changed</h3>
       <div class="tablewrap"><table>
         <thead><tr><th>ID</th><th>Finding</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td class="id">PAY-9</td><td>Refunds and chargebacks aren't revoked.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">SIM-7</td><td>Seizing a permitted sheet can still be "Well handled"; the cost is a later complaint.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">ADM-5</td><td>Rule-based Turkish name typos; a curated list would rename people in existing careers.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">ROOM-6</td><td>Camera HUD margins are fixed fractions, not the real safe area.</td><td><span class="status st-open">unverified</span></td></tr>
@@ -432,11 +444,11 @@ td .sev, td .status { display: inline-block; }
       <div class="card"><h3>Probation chip</h3><p>A card whose tap opens probation shows a "Probation" chip beside the reputation chip.</p></div>
       <div class="card"><h3>Brightpath and stays</h3><p>Brightpath's stay is 16; any move restarts the stay.</p></div>
       <div class="card"><h3>Tutorial complaints</h3><p>Cost 25% in the first three exams.</p></div>
+      <div class="card"><h3>Refunds</h3><p>Packs only, not coins: taken back after two complete store checks in different sessions, 24 h apart; quiet; back on Restore.</p></div>
       <div class="card"><h3>Behaviour on load</h3><p>Loading a mid-exam save ends students' in-progress behaviour episodes. Kept.</p></div>
     </div>
     <h3>Kept as is</h3>
     <ul class="plain">
-      <li>Refunds and chargebacks are not revoked.</li>
       <li>Seizing a permitted sheet can still be "Well handled".</li>
       <li>The rule-based Turkish name typos.</li>
       <li>Three cards keep their cost hidden: the witness's "Admit mistake", blackmail "Report it" and the manager meeting's "Explain".</li>
@@ -457,6 +469,9 @@ td .sev, td .status { display: inline-block; }
       </tbody>
     </table></div>
     <p class="muted">Skipped tests are explicit probes and capture runs that only run on request. Before the audit fixes, main had EditMode 4221 and PlayMode 105 passing.</p>
+    <p class="muted">Checked again on main <code>918ec08</code>, after the package removal (PR #39), refunded packs (PR #40) and the checklist fix (PR #38) were merged:
+      a clean compile; EditMode 4763 total, 4460 passed, 0 failed, 303 skipped (209 opt-in probes, and 94 student-body checks that do not apply to that body);
+      the 1080 × 2340 dark capture of 68 screens passed with no text overflow.</p>
 
     <h3>On a Galaxy A15</h3>
     <ul class="plain">
@@ -482,10 +497,25 @@ td .sev, td .status { display: inline-block; }
     <p class="muted">A development build ("(dev)" prices are test-store placeholders). The phone's own save was backed up first and restored afterwards; no save data is on this page.</p>
   </section>
 
+  <section id="size">
+    <h2>Download size</h2>
+    <div class="stats">
+      <div class="stat"><b>112.7 MB</b><span>the download today</span></div>
+      <div class="stat"><b>63 MB</b><span>the download before the new art</span></div>
+      <div class="stat"><b>43 KB</b><span>saved by removing unused content (PR #39)</span></div>
+    </div>
+    <p>Almost all of the growth is new art. About 30 MB is the students' animations; the rest is the students' parts, the shop tiles,
+      and the larger proctor and wardrobe models.</p>
+    <p>PR #39 removed what the game never uses: the Visual Scripting, Timeline and Multiplayer Center packages and two TMP materials.
+      That saved only 43 KB, so there is little left to cut without changing how the game looks. The owner chose not to apply the
+      options that trade quality for size (the texture options are measured in <a href="../texture-compression/">Texture Compression</a>).</p>
+  </section>
+
   <section id="open">
     <h2>Still open before launch</h2>
     <h3>The 13 store products</h3>
-    <p>These need to exist, with the same ids, in Google Play Console and App Store Connect (bundle <code>com.proctorsim.examsupervisor</code>), with automatic local pricing everywhere, Türkiye included.</p>
+    <p>These need to exist, with the same ids, in Google Play Console and App Store Connect (bundle <code>com.proctorsim.examsupervisor</code>), with automatic local pricing everywhere, Türkiye included.
+      All 13 must be active: a store check only counts as complete when every product is fetched, so with one missing the refund check (PAY-9) never runs.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Product id</th><th>What</th><th>Type</th><th class="num">USD</th></tr></thead>
       <tbody>

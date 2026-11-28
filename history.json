@@ -1,4 +1,5 @@
 [
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "PAY-9 is fixed for packs in PR #40, so 59 of 62 findings are fixed; added the download size and a post-merge check of PRs #38 to #40."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "The tablet layout is now merged in PR #36."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "UI-6 is fixed and merged in PR #36, so 58 of 62 findings are fixed, with a note on two capture-only issues fixed in PR #37."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "Added a Tablets section: before and after on a 4:3 iPad, four tablet shapes, and phones unchanged, for PR #36."},
