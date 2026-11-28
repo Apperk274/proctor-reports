@@ -208,7 +208,7 @@
       "slug": "release-audit",
       "title": "Release Audit",
       "category": "development",
-      "summary": "The pre-release audit of nine features: 62 findings, 57 fixed across six PRs, the owner's product decisions, a green release gate on a phone, and what is still open."
+      "summary": "The pre-release audit of nine features: 62 findings, 58 fixed across seven PRs, the owner's product decisions, a green release gate on a phone, and what is still open."
     }
   ],
   "redirects": [

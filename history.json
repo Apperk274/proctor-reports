@@ -1,4 +1,6 @@
 [
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "The tablet layout is now merged in PR #36."},
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "UI-6 is fixed and merged in PR #36, so 58 of 62 findings are fixed, with a note on two capture-only issues fixed in PR #37."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "Added a Tablets section: before and after on a 4:3 iPad, four tablet shapes, and phones unchanged, for PR #36."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "UI-6, the tablet layout, is now fixed in PR #36 (awaiting merge) and links to the tablet screenshots."},
   {"date": "2026-11-26", "author": "Apperk274", "slug": "overnight-art-2026-11-26", "change": "All seven PRs passed the full test suites before merging, with only the failures main already has."},

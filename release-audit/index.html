@@ -131,8 +131,8 @@ td .sev, td .status { display: inline-block; }
 
   <section class="summary">
     <h2>Summary</h2>
-    <p><b>57 of 62 findings are fixed or changed as decided.</b> Three were kept as they are by the owner's decision, the tablet layout
-      is fixed in PR #36 (open, awaiting merge; <a href="../ui-overhaul/#tablets">tablet screenshots</a>), and one safe-area question is unverified. The four high findings (the exam clock drift, Back closing the app,
+    <p><b>58 of 62 findings are fixed or changed as decided.</b> Three were kept as they are by the owner's decision, and one safe-area question is unverified.
+      The tablet layout is fixed and merged in PR #36 (<a href="../ui-overhaul/#tablets">tablet screenshots</a>). The four high findings (the exam clock drift, Back closing the app,
       bought coins lost on Replace, and review cards that always said "No finding") are fixed and checked.</p>
     <ul>
       <li><b>Six fix groups, six PRs (#23–#28), plus a release-gate PR (#29)</b> that ran the full test suite on the combined fixes and fixed the two failures it found.</li>
@@ -262,7 +262,7 @@ td .sev, td .status { display: inline-block; }
 
   <section id="fixed">
     <h2>All fixes, by group</h2>
-    <p class="muted">The fixes went out in six groups, two at a time (one per Unity worktree). Each group branched from the latest main, ran the tests for
+    <p class="muted">The fixes went out in six groups, two at a time (one per Unity worktree), and the tablet layout followed in PR #36. Each group branched from the latest main, ran the tests for
       what it touched, and was reviewed and merged as its own PR.</p>
 
     <div class="group">
@@ -378,6 +378,19 @@ td .sev, td .status { display: inline-block; }
     </div>
 
     <div class="group">
+      <h3>Tablets <span class="pr">PR #36</span></h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>ID</th><th>Severity</th><th>Was</th><th>Now</th></tr></thead>
+        <tbody>
+          <tr><td class="id">UI-6</td><td><span class="sev sev-low">low</span></td><td>Tablets (4:3) got a cramped layout: the hub picture was a strip.</td><td>The phone layout in a centred column, the room edge to edge (<a href="../ui-overhaul/#tablets">before and after</a>).</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">The tablet screenshots turned up two capture-only issues, fixed in PR #37: the exam HUD (clock, pause, dock) showed through the posed title screen, and the
+        bribe card's name was empty in hand-built capture cards. Neither affected real play: a new test plays careers in all 7 languages and finds no
+        empty placeholder on any card.</p>
+    </div>
+
+    <div class="group">
       <h3>Not changed</h3>
       <div class="tablewrap"><table>
         <thead><tr><th>ID</th><th>Finding</th><th>Status</th></tr></thead>
@@ -385,7 +398,6 @@ td .sev, td .status { display: inline-block; }
           <tr><td class="id">PAY-9</td><td>Refunds and chargebacks aren't revoked.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">SIM-7</td><td>Seizing a permitted sheet can still be "Well handled"; the cost is a later complaint.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
           <tr><td class="id">ADM-5</td><td>Rule-based Turkish name typos; a curated list would rename people in existing careers.</td><td><span class="status st-kept">kept, owner's call</span></td></tr>
-          <tr><td class="id">UI-6</td><td>Tablets (4:3) get a cramped layout. Fixed in PR #36, awaiting merge: <a href="../ui-overhaul/#tablets">before and after</a>.</td><td><span class="status st-fixed">fixed · #36</span></td></tr>
           <tr><td class="id">ROOM-6</td><td>Camera HUD margins are fixed fractions, not the real safe area.</td><td><span class="status st-open">unverified</span></td></tr>
         </tbody>
       </table></div>
@@ -497,7 +509,6 @@ td .sev, td .status { display: inline-block; }
       <div class="card"><span class="status st-open">before launch</span><h3>Native-speaker checks</h3><p>The new and reworded text in all 7 languages: review findings, "turned away" lines, the privacy wording, the empty-room text and the Handbook rows.</p></div>
       <div class="card"><span class="status st-open">before launch</span><h3>Website privacy wording</h3><p>The privacy policy on pencilsdowngame.com still needs the in-game wording: tied to a random app ID, no name, no ads. Waiting for the owner's OK.</p></div>
       <div class="card"><span class="status st-open">before launch</span><h3>iOS revenue in Analytics</h3><p>With our own event carrying no price, Firebase's automatic purchase event must log iOS revenue. Unverified: check with a sandbox purchase.</p></div>
-      <div class="card"><span class="status st-fixed">fixed · #36</span><h3>Tablet layout</h3><p>Tablets now show the phone layout in a centred column, with grounds and the room edge to edge. PR #36 is open, awaiting the owner's OK to merge. <a href="../ui-overhaul/#tablets">Before and after</a>.</p></div>
       <div class="card"><span class="status st-open">unverified</span><h3>Camera safe area</h3><p>The room camera's HUD margins are fixed fractions, not the device's real safe area (ROOM-6). Not seen to cause a problem.</p></div>
     </div>
   </section>
