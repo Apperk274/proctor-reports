@@ -85,6 +85,42 @@ ul.list b { color: var(--ink); font-weight: 600; }
       (non-development) build, because a development build uses about 200 MB more.</p>
   </header>
 
+  <section id="load-hitches">
+    <div class="section-head">
+      <h2>Continue, the return to the hub, and the memory step</h2>
+      <p class="muted">Main <code>c4534cb</code> against PR #48 (open), as development APKs on the same phone, with the same
+        14-exam save, on the same path: launch → Continue → hub → admission → exam → result → hub, twice. A development
+        player is slower than a release one, so compare the two columns with each other.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="big">1366 → 622 ms</span><p>The one long frame after "Continue career". The save parse dropped from 520 to 139 ms, and the students no longer arrive in that frame.</p></div>
+      <div class="card"><span class="big">300 → ≤ 56 ms</span><p>Back to the hub after a result. The next exam's students are seated over the following frames while the hub hides the room.</p></div>
+      <div class="card"><span class="big">45 fps</span><p>Unchanged through admission and the exam. The load gate stays open until the room is complete, so the frame pacer never judged the phone by it.</p></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>In the Continue frame</th><th class="num">Main</th><th class="num">PR #48</th></tr></thead>
+      <tbody>
+        <tr><td>Whole frame</td><td class="num">1366 ms</td><td class="num">622–766 ms <span class="muted">(4 runs)</span></td></tr>
+        <tr><td>Reading the save (<code>career.load</code>)</td><td class="num">520 ms</td><td class="num">139 ms</td></tr>
+        <tr><td>Students and the door's prewarm</td><td class="num">494 ms</td><td class="num">0 <span class="muted">(next ~8 frames)</span></td></tr>
+        <tr><td>The hub's own build (<code>ui.boundary</code>)</td><td class="num">131 ms</td><td class="num">134–193 ms</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><strong>Students over frames.</strong> While a screen hides the room, the band's bodies load in the background, then about 6 ms of students are made per frame. As soon as the room can be seen, the rest are made before anything is drawn, so a half-seated room is never on screen. The hub's picture of the room waits for the whole class.</li>
+      <li><strong>The save is parsed while the title waits.</strong> Only the JSON parse, the serializer's set-up and the time zone happen in the background, and that parse is used only if the file is unchanged. Reading the time zone for the first file date cost 155 ms by itself.</li>
+      <li><strong>Nothing visible changed.</strong> 144 editor captures (hub, result, exam, door, light and dark) show the same content, with only animation-pose noise. The phone screenshots of the same exams match.</li>
+      <li><strong>Not changed:</strong> the two launch frames (about 1.1 s and 0.7 s, before the title appears) and the event cards' first build.</li>
+      <li><strong>The memory step</strong> (about +15 MB of PSS between exam 1's result and the next hub, flat afterwards) reproduced on both builds. It is the next exam's class:
+        <ul class="list">
+          <li>The next school's students are another age band (young → teen). The teen body brings 42 more animation clips (+9.5 MB) and the young meshes go (−10 MB).</li>
+          <li>The door's photo booth and close-up (+5 MB) are prepared for the coming admission and released when the door closes.</li>
+          <li>Unity's native allocator keeps the 8–12 MB it reserved while both bands overlapped.</li>
+        </ul>
+        It is not a leak, and nothing was changed for it.</li>
+    </ul>
+  </section>
+
   <section id="memory">
     <div class="section-head">
       <h2>Students and memory</h2>

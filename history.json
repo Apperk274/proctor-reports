@@ -1,4 +1,5 @@
 [
+  {"date": "2026-11-28", "author": "ardakabadayi", "slug": "performance", "change": "Added the Continue and return-to-hub load hitches (PR #48) and the explained memory step."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "app-store-screenshots", "change": "Added the App Store screenshots at 1320 × 2868 in seven languages and the 13 in-app purchase review screenshots."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "ui-overhaul", "change": "Added the Safe area section (no student hidden on notched phones) and the hub tile names lining up in every language."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "release-audit", "change": "Marked ROOM-6 checked with no issue and noted the UI-7 follow-up in PR #44."},
