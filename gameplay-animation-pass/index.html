@@ -80,7 +80,7 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
   <section>
     <div class="stats">
       <div class="stat"><b>200 / 200</b><span>Behaviour captures checked by eye: 36 behaviours in five rooms, every reach both with the bag beside the chair and under it</span></div>
-      <div class="stat"><b>4,794 / 0</b><span>EditMode tests passing / failing (main had 4,494 / 0)</span></div>
+      <div class="stat"><b>4,837 / 0</b><span>EditMode tests passing / failing (main had 4,494 / 0)</span></div>
       <div class="stat"><b>123 / 0</b><span>PlayMode tests passing / failing (main had 119 / 0)</span></div>
       <div class="stat"><b>4.5 ms</b><span>Worst room navmesh build at 0.05 m cells, with chairs, people and bags in it</span></div>
     </div>
@@ -93,6 +93,7 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
       <li>Phones and papers appear in the hand when it gets there and go back where they came from. Nothing pops in or out.</li>
       <li>A pass is a real hand-over between two desks. Confiscating fades the item off the student, who slumps, and it shows in the supervisor's hand. Inspecting keeps the student waiting, empty-handed, while you read.</li>
       <li>Warned students look up, granted requests get a nod, and at the bell pens go down with no snap.</li>
+      <li>Students write with the forearm resting on the desk and the pencil in their hand, instead of a raised elbow and a wrist bent down onto the paper.</li>
       <li>Students get up by stepping out of the chair, sit down by lowering beside it, and walk at a calm pace that matches their feet. The bell lets walks finish instead of teleporting anyone.</li>
       <li>The supervisor walks around chairs, people and bags, stands in the aisle at shared benches, and stays put while reading a sheet.</li>
       <li>The rules now say what you saw: "Phone seen" when it counts, "Seen earlier" when it no longer does, a second tap before acting on nothing current, and a refused student who stays and asks once more.</li>
@@ -213,13 +214,29 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
     </div>
   </section>
 
+  <section id="writing-arm">
+    <h2>12. The writing arm</h2>
+    <p class="muted">Players saw the writing arm bent wrongly. The writing clip raised the elbow to shoulder height, left it in the air at the desk's edge, and bent the forearm and wrist sharply down onto the paper (wrist bends of 55–110° on the older bodies). This was already on main: the clip comes from the student bake, not from this pass. It is now baked with the forearm resting on the desk: the elbow hangs below the shoulder and rests at the desk edge, the hand carries on from the forearm and lies on its little-finger side on the paper. The desk's pencil is in the writing hand while the student writes or rubs out, and goes back beside the paper for every other pose. Left-handed students use the mirrored clip and hold the pencil in the left hand.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-writing-arm-unity.jpg" alt="Students writing in the National room with elbows lifted and wrists bent down"><figcaption>In game (National room), all eight bodies and two left-handers: the elbow up at the shoulder, the wrist bent down, the pencil left on the desk.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-writing-arm-unity.jpg" alt="Students writing with forearms on the desk and the pencil in hand"><figcaption>The same students: forearms on the desk, the pencil in the writing hand (left hand for the two on the right).</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-writing-arm-side.jpg" alt="Side view: arms held horizontally at shoulder height"><figcaption>From the side: the upper arm straight out at shoulder height, the forearm angled down to the paper.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-writing-arm-side.jpg" alt="Side view: upper arm down, forearm on the desk"><figcaption>The upper arm comes down from the shoulder and the forearm lies on the desk. The teens and adults also sit a little more upright.</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-writing-arm-close.jpg" alt="Close view of the writing arm before"><figcaption>Close up, from the writing side.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-writing-arm-close.jpg" alt="Close view of the writing arm after"><figcaption>The same frames after the fix.</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-erasing-arm-unity.jpg" alt="Erasing in Maple before"><figcaption>Rubbing out (Maple, child and young-teen bodies): the hand is lifted off the paper with nothing in it, the pencil still on the desk.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-erasing-arm-unity.jpg" alt="Erasing in Maple after"><figcaption>The forearm on the desk and the pencil in hand.</figcaption></figure>
+    </div>
+    <p class="muted">The other seated poses (calm, reading, thinking hard, the peek, the paper query) were checked for the same fault on every body. None of them lifts the elbow over the desk: their hands rest on the thighs or are raised to the head, so they are unchanged.</p>
+  </section>
+
   <section>
     <h2>Tests and limits</h2>
     <div class="tablewrap"><table id="totals">
       <thead><tr><th>Suite</th><th>Result</th><th>Notes</th></tr></thead>
-      <tbody><tr><td>EditMode, full</td><td class="ok">4,794 passed · 0 failed</td><td>332 skipped: 209 opt-in probes and captures, 123 per-body fixture variants.</td></tr>
+      <tbody><tr><td>EditMode, full</td><td class="ok">4,837 passed · 0 failed</td><td>343 skipped: opt-in probes and captures, and per-body fixture variants. Includes the writing-arm checks: the forearm rests on the desk for every student body and hand, and the pencil follows the pose.</td></tr>
         <tr><td>PlayMode, full</td><td class="ok">123 passed · 0 failed</td><td>One earlier full run had a single order-dependent failure (TalkSceneTests), which passes alone and in the other full runs.</td></tr>
-        <tr><td>Student prefab build</td><td class="ok">0 errors</td><td>Three letting-go motions are 4.0–4.5 cm a frame against a 4 cm soft target (8 cm is a visible pop).</td></tr>
+        <tr><td>Student prefab build</td><td class="ok">0 errors</td><td>One letting-go motion (the woman's under-chair reach) is 4.3 cm a frame against a 4 cm soft target (8 cm is a visible pop).</td></tr>
         <tr><td>Route check (16 layouts)</td><td class="ok">0 clips</td><td>156 approach spots and 1,980 walks, with every bag and chair.</td></tr>
         <tr><td>Navmesh build (editor)</td><td class="ok">4.5 ms worst</td><td>Under the 150 ms budget, so the 0.05 m cells stay. The new gesture clips add 4.9 MB of clip memory.</td></tr></tbody>
     </table></div>

@@ -1,4 +1,5 @@
 [
+  {"date": "2026-11-29", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Added the writing arm: forearms now rest on the desk with the pencil in hand, before and after in game and from the side."},
   {"date": "2026-11-29", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Added the Gameplay Animation Pass report: before and after for reaches, props, walking, sitting, the bell, the proctor's paths and the new rules."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "performance", "change": "Added the Continue and return-to-hub load hitches (PR #48) and the explained memory step."},
   {"date": "2026-11-28", "author": "ardakabadayi", "slug": "app-store-screenshots", "change": "Added the App Store screenshots at 1320 × 2868 in seven languages and the 13 in-app purchase review screenshots."},
