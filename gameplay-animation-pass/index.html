@@ -96,7 +96,7 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
       <li>Students write with the forearm resting on the desk and the pencil in their hand, instead of a raised elbow and a wrist bent down onto the paper.</li>
       <li>Students get up by stepping out of the chair, sit down by lowering beside it, and walk at a calm pace that matches their feet. The bell lets walks finish instead of teleporting anyone.</li>
       <li>The supervisor walks around chairs, people and bags, stands in the aisle at shared benches, and stays put while reading a sheet.</li>
-      <li>The rules now say what you saw: "Phone seen" when it counts, "Seen earlier" when it no longer does, a second tap before acting on nothing current, and a refused student who stays and asks once more.</li>
+      <li>The rules now say what you saw: "Phone seen" when it counts, whichever way you face, "Seen earlier" when it no longer does, a second tap before acting on nothing current, and a refused student who stays and asks once more.</li>
     </ul>
   </section>
 
@@ -203,7 +203,18 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
 
   <section>
     <h2>11. Rules and feedback</h2>
-    <p class="muted">The rules behind the actions now say what the room showed. A phone counts as seen once it has been up for a moment, and the game says so ("Phone seen"). Once that sighting is old, the chip turns to "Seen earlier" and Warn or Remove asks for a second tap. Acting then is "late" (a mixed exam), not wrongful. Someone who stops cheating as you walk over counts as neither missed nor handled. A refused bathroom request holds: the student asks once more, and leaves only after the five-second warning. All captures are the real HUD, in English unless noted.</p>
+    <p class="muted">The rules behind the actions now say what the room showed. A phone counts as seen once it has been up for a moment (0.8 s) within 4 m, whichever way the supervisor faces. There is no facing cone: with tap-to-walk the player never chooses where the figure faces, so the bots and real play see the room the same way. The game says so ("Phone seen"). Once that sighting is old, the chip turns to "Seen earlier" and Warn or Remove asks for a second tap. Acting then is "late" (a mixed exam). It is not wrongful, draws no complaint and is never sent to witness review. If a manager's meeting is about that removal, its card shows "Seen earlier" as the grounds. A warning on an old sighting is a fair reason, never over-enforcement. A removal on a current sighting without taking the item can still be reviewed, as before: take the item first.</p>
+    <p class="muted">Someone who stops cheating as you walk over counts as neither missed nor handled, but only when your approach is what stopped it. A phone you saw and left alone for more than 3 s stays "seen and not acted on", however it ended. Cheating that had already run for more than 3 s before you came within range stays missed. A refused bathroom request holds: the student asks once more, and leaves only after the five-second warning. All captures are the real HUD, in English unless noted.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rule check (headless harness, 40–100 runs each)</th><th>Before</th><th>Now</th></tr></thead>
+      <tbody><tr><td>A phone up 3 m away, the supervisor facing away from it</td><td>seen 0/40</td><td class="ok">seen 40/40</td></tr>
+        <tr><td>Walking past a phone 3.9 m away</td><td>seen 0/40</td><td class="ok">seen 40/40</td></tr>
+        <tr><td>A phone seen, left alone 4 s, then walked over to (83 of 100 broke off)</td><td>83 stopped as you came over, 17 ignored</td><td class="ok">100 seen and not acted on</td></tr>
+        <tr><td>A phone seen and walked over to at once</td><td>83 stopped as you came over, 17 ignored</td><td class="ok">unchanged</td></tr>
+        <tr><td>A phone out 6 m away, setting off after 3 s</td><td>97 stopped as you came over</td><td class="ok">97 missed</td></tr>
+        <tr><td>Remove 35 s after the sighting, without taking the phone</td><td>witness review 50/50</td><td class="ok">review 0/50, still a mixed exam</td></tr></tbody>
+    </table></div>
+    <p class="muted">Over the action matrix (2,808 cells), 56 cells went from Mixed to Poor: a phone came out within 4 m behind the supervisor and was left alone. Nothing else changed. Balance (36 careers × 100 exams × 2 seed blocks per player type): a careful player still reaches the top in 58 exams in both blocks (10th to 90th percentile 58–58), beginners in 62 and 69, there are no demotions for careful play, and coins at exam 100 move by under 2%.</p>
     <div class="pair">
       <figure><span class="tag after">After</span><img src="img/ui-card-states.jpg" alt="Action card: phone seen, seen earlier, warn anyway, remove anyway"><figcaption>The card with a phone just seen (Warn, Confiscate, Remove), the "Seen earlier" chip, then "Warn anyway" and "Remove anyway" with the line asking for a second tap.</figcaption></figure>
       <figure><span class="tag after">After</span><img src="img/ui-toasts.jpg" alt="Toasts"><figcaption>"Phone seen · Matthew", "Too late · Lucy" (a Take after the item went away) and "Sheet taken · Lucy".</figcaption></figure>
@@ -245,8 +256,8 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
       <li>On the child and young bodies the look up turns the face to the front, but the head is no higher than while writing, because they write sitting upright.</li>
       <li>If the supervisor walks up while a phone is in someone's lap, it shrinks away there instead of going back to the pocket. Small, and rare.</li>
       <li>In Turkish on a tablet, "Sınavdan çıkar" wraps to two lines in the three-button row. It still fits.</li>
-      <li>Seen only in tests, not in captures: the "Sheet returned" toast when walking away from a sheet, the "anyway" labels in Turkish, Russian and Japanese, the "stopped as you came over" result row, and the meeting card's grounds chip.</li>
-      <li>Balance: the phone-sight rule costs careful careers about 4% reputation and 6% coins. Track C's rules give some back (+3–6% coins). Not yet re-measured on the combined build, nor on a phone.</li></ul>
+      <li>Seen only in tests, not in captures: the "Sheet returned" toast when walking away from a sheet, the "anyway" labels in Turkish, Russian and Japanese, the "stopped as you came over" result row, and the meeting card's grounds chips, including "Seen earlier".</li>
+      <li>Balance is measured on the combined build with the bots, not yet on a phone.</li></ul>
   </section>
 </div>
 </body>
