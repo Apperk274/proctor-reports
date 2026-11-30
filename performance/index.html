@@ -76,14 +76,63 @@ ul.list b { color: var(--ink); font-weight: 600; }
 <div class="wrap">
   <header>
     <a class="back" href="../">← All reports</a>
-    <span class="eyebrow">Exam Supervisor Simulator · performance · main 2111488 (frame-rate fixes from eed4d45)</span>
+    <span class="eyebrow">Exam Supervisor Simulator · performance · latest check: main 7140d69 (gameplay animation pass)</span>
     <h1>Performance on the Galaxy A15</h1>
     <p class="lede">Frame rate and freezes measured in the app on a Galaxy A15 5G (SM-S156V, Android 16, 1080 × 2340,
       90 Hz panel, Mali-G57 on Vulkan). The probe splits every frame into main thread, render thread and GPU
       time. The judder was GPU load, not a frame-rate setting. The half-second freezes came from saving the career.
-      Frame-rate and freeze numbers are from development builds on that phone. Memory is measured on a normal
-      (non-development) build, because a development build uses about 200 MB more.</p>
+      The first section is the latest check, on a normal (release) build. The older sections below took frame-rate and
+      freeze numbers from development builds. Memory is always measured on a normal build, because a development build uses
+      about 200 MB more.</p>
   </header>
+
+  <section id="gameplay-pass">
+    <div class="section-head">
+      <h2>After the gameplay animation pass</h2>
+      <p class="muted">Main <code>7140d69</code> as a normal (release) APK on the same Galaxy A15, 30 November. This build adds
+        the new student clips (about 68 per animation file), a bag for every student, bag carrying, gestures, a pencil on every
+        desk, and a proctor navmesh with 0.05 m voxels that now includes chairs, bodies and bags. The test started from a fresh
+        install: a new career, the three tutorial exams, then a relaunch with Continue and four normal exams at Maple
+        Elementary. That covered admission with students walking in carrying their bags, a warning, a removal with the
+        student walking out carrying the bag, a raised hand, a seat change with the bag carried over, the bell, the result card
+        and the return to the hub. 336 five-second probe windows were recorded.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="big">45 fps</span><p>The median in every situation: hub, admission, exam, result. The p95 frame was 22.4–22.8 ms. No exam window fell below 44 fps, and once an exam was running nothing went over 50 ms apart from opening the pause menu.</p></div>
+      <div class="card"><span class="big">528–574 MB</span><p>Total memory (PSS) mid-exam, the same as before (about 565–577 MB). The hub starts at about 505–523 MB and reaches about 570 MB after three or four exams, then levels off.</p></div>
+      <div class="card"><span class="big">89–100 ms</span><p>Back to the hub after a result, followed by a second 67–78 ms frame. This is longer than the ≤ 56 ms measured for PR #48, and that figure was from a slower development build.</p></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Measure</th><th class="num">Before (build 3 / earlier passes)</th><th class="num">Main 7140d69 (release)</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Frame rate: hub, admission, exam, result</td><td class="num">45 fps, p95 22.3–22.4 ms</td><td class="num">45.0 fps median, p95 22.4–22.8 ms</td><td><span class="pill pass">same</span></td></tr>
+        <tr><td>Memory mid-exam (PSS)</td><td class="num">~565–577 MB</td><td class="num">528–574 MB <span class="muted">(4 exams)</span></td><td><span class="pill pass">same</span></td></tr>
+        <tr><td>Memory at the hub (PSS)</td><td class="num">~520 MB</td><td class="num">505–523 MB fresh, ~570 MB after 3–4 exams</td><td><span class="pill minor">watch</span></td></tr>
+        <tr><td>Continue career (the long frame)</td><td class="num">622–766 ms <span class="muted">(dev, 14-exam save)</span></td><td class="num">122 ms <span class="muted">(release, 3-exam save)</span></td><td><span class="pill na">not comparable</span></td></tr>
+        <tr><td>Return to the hub after a result</td><td class="num">≤ 56 ms <span class="muted">(dev)</span></td><td class="num">89–100 ms + 67–78 ms</td><td><span class="pill fail">slower</span></td></tr>
+        <tr><td>First exam of a new career (save + exam start)</td><td class="num">—</td><td class="num">500 ms, once</td><td><span class="pill na">new</span></td></tr>
+        <tr><td>Room build: <code>room.floor+navmesh</code></td><td class="num">4–5 ms <span class="muted">(navmesh alone)</span></td><td class="num">17–18 ms <span class="muted">(floor + navmesh, at launch)</span></td><td><span class="pill minor">heavier, harmless</span></td></tr>
+        <tr><td>Each admit at the door</td><td class="num">122–211 ms <span class="muted">(dev)</span></td><td class="num">at most one 67–78 ms frame per admission</td><td><span class="pill pass">better</span></td></tr>
+        <tr><td>Launch (before the title)</td><td class="num">~1.1 s + 0.7 s</td><td class="num">0.81–0.98 s + 0.58–0.69 s</td><td><span class="pill pass">same</span></td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><b>The new animation work does not cost frames on the A15.</b> The governor stepped down to 45 fps a few seconds after each launch, as designed, and then held it. Students walking in with bags, a removed student walking out with a bag, and a seat change all stayed at 45.</li>
+      <li><b>The return to the hub is the one slower moment.</b> The long frame comes right after the result's Continue, and the next class's students are then seated over the following frames (about 11–15 ms per frame). A normal build has no profiler markers, so the 89–100 ms frame is not yet broken down. A development-build profile of that frame is the next step.</li>
+      <li><b>Memory rises over the first exams and then stays.</b> In the relaunched session the hub went from 523 to 570 to 573 MB; the growth is in graphics (153 → 176 MB) and native "other" (245 → 271 MB). Every exam used the same room and the same age band. Earlier passes saw a +15 MB step that then stayed flat, so this rise is larger and worth a longer run.</li>
+      <li><b>Logcat was clean.</b> There were no managed exceptions, crashes or ANRs. The only warnings were the known "Failed to create agent because there is no valid NavMesh" once per launch (before the first room exists) and the Mali allocator's format probes at start-up.</li>
+      <li><b>Possible gameplay bug:</b> after "Move seat", the status read "Walking over to Ryan Cooper…" for the last 50 s of the exam, and the proctor never reached the new seat. This looks like the old "walking over forever" bug, where the proctor stops just outside interaction range, and the new navmesh around chairs, bodies and bags may have brought it back. This was seen once and has not been diagnosed.</li>
+      <li><b>Not covered:</b> a bathroom trip and a confiscation did not come up in seven Maple exams, and the new career never left Maple, so only one room was measured.</li>
+    </ul>
+    <div class="gallery">
+      <figure><a href="img/a15-7140d69-hub.jpg"><img src="img/a15-7140d69-hub.jpg" alt="Hub screen on the Galaxy A15" loading="lazy"></a><figcaption><b>Hub</b>45 fps, 505 MB after a new career</figcaption></figure>
+      <figure><a href="img/a15-7140d69-admission.jpg"><img src="img/a15-7140d69-admission.jpg" alt="Admission desk with students walking in carrying bags" loading="lazy"></a><figcaption><b>Admission</b>students walk in carrying their bags</figcaption></figure>
+      <figure><a href="img/a15-7140d69-exam.jpg"><img src="img/a15-7140d69-exam.jpg" alt="Exam in progress with bags beside the desks" loading="lazy"></a><figcaption><b>Exam</b>553 MB mid-exam, 45 fps</figcaption></figure>
+      <figure><a href="img/a15-7140d69-walkout.jpg"><img src="img/a15-7140d69-walkout.jpg" alt="A removed student walking out with a bag" loading="lazy"></a><figcaption><b>Removal</b>the student walks out with the bag</figcaption></figure>
+      <figure><a href="img/a15-7140d69-result.jpg"><img src="img/a15-7140d69-result.jpg" alt="Result card after an exam" loading="lazy"></a><figcaption><b>Result card</b>then 89–100 ms back to the hub</figcaption></figure>
+    </div>
+    <figure style="margin:0; display:grid; gap:6px;"><a href="img/a15-7140d69-seat-move.jpg"><img src="img/a15-7140d69-seat-move.jpg" alt="Four frames of a student moving seats with a bag while the status reads walking over" loading="lazy"></a><figcaption class="muted">A seat change with the bag carried over. The status then read "Walking over to Ryan Cooper…" until the bell.</figcaption></figure>
+  </section>
 
   <section id="load-hitches">
     <div class="section-head">

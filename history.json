@@ -1,4 +1,5 @@
 [
+  {"date": "2026-11-30", "author": "ardakabadayi", "slug": "performance", "change": "Added the release-build check of main 7140d69 after the gameplay animation pass: 45 fps held, memory unchanged, a slower return to the hub."},
   {"date": "2026-11-29", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Rules and feedback now describe the follow-up rules: no facing cone, ignoring outranks a later break-off, and late removals are never reviewed."},
   {"date": "2026-11-29", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Added the writing arm: forearms now rest on the desk with the pencil in hand, before and after in game and from the side."},
   {"date": "2026-11-29", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Added the Gameplay Animation Pass report: before and after for reaches, props, walking, sitting, the bell, the proctor's paths and the new rules."},
