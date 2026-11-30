@@ -31,6 +31,12 @@
   ],
   "reports": [
     {
+      "slug": "gameplay-animation-pass",
+      "title": "Gameplay Animation Pass",
+      "category": "classroom",
+      "summary": "Every reach ends at a real bag or pocket, props move with hands, nobody teleports at the bell, and the rules say what you saw."
+    },
+    {
       "slug": "app-store-screenshots",
       "title": "App Store Screenshots",
       "category": "look-and-feel",

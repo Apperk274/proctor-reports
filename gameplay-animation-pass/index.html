@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gameplay Animation Pass</title>
+<meta name="description" content="The gameplay pass: every reach goes to something real, props move with the hands, people walk and sit properly, the bell no longer teleports anyone, and the rules say what they see. Before and after, from in-game captures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eef2f3; --surface: #ffffff; --ink: #152024; --muted: #56666c; --line: #d3dcdf;
+  --accent: #0f766e; --accent-soft: #d6efec; --good: #2f7d4f; --warn: #a8661a; --bad: #b3412f;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1416; --surface: #162023; --ink: #e4ecee; --muted: #94a5ab; --line: #28353a;
+    --accent: #3fb8ae; --accent-soft: #163b38; --good: #5cbf83; --warn: #e0a24f; --bad: #e06a55; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1416; --surface: #162023; --ink: #e4ecee; --muted: #94a5ab; --line: #28353a;
+  --accent: #3fb8ae; --accent-soft: #163b38; --good: #5cbf83; --warn: #e0a24f; --bad: #e06a55; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 0 56px; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 72ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
+header { padding-block: 40px 0; display: grid; gap: 16px; }
+.lede { color: var(--muted); font-size: 1.1rem; }
+section { display: grid; gap: 18px; }
+.back { justify-self: start; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-radius: 3px; }
+.back:hover { text-decoration: underline; }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.stat b { font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.92rem; }
+.pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+figure { margin: 0; display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+figure img { width: 100%; height: auto; border-radius: 6px; display: block; background: #0b1220; }
+figcaption { font-size: 0.9rem; color: var(--muted); }
+.tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; justify-self: start; }
+.tag.before { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.tag.after { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+ul.changes { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+td.ok { color: var(--good); font-weight: 600; white-space: nowrap; }
+td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← All reports</a>
+    <span class="eyebrow">Pencils Down · classroom gameplay</span>
+    <h1>Gameplay Animation Pass</h1>
+    <p class="lede">Students used to reach for bags that were not there, bend to the floor to check a pocket, and pull
+      paper out of thin air. People walked like they were jogging, sat down by sliding sideways onto the chair, and the
+      bell teleported anyone still walking. This pass fixes the room's animation, its movement and the rules behind the
+      player's actions. Everything below is from in-game captures of the current build, at the real gameplay camera
+      unless noted.</p>
+  </header>
+
+  <section>
+    <div class="stats">
+      <div class="stat"><b>200 / 200</b><span>Behaviour captures checked by eye: 36 behaviours in five rooms, every reach both with the bag beside the chair and under it</span></div>
+      <div class="stat"><b>4,794 / 0</b><span>EditMode tests passing / failing (main had 4,494 / 0)</span></div>
+      <div class="stat"><b>123 / 0</b><span>PlayMode tests passing / failing (main had 119 / 0)</span></div>
+      <div class="stat"><b>4.5 ms</b><span>Worst room navmesh build at 0.05 m cells, with chairs, people and bags in it</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What changed for the player</h2>
+    <ul class="changes">
+      <li>Every student has a bag, beside the chair or under it, and every bag reach ends at that bag. A pocket is a hand to the hip, and looking under the desk is a head dip toward the desk. The three never look alike.</li>
+      <li>Phones and papers appear in the hand when it gets there and go back where they came from. Nothing pops in or out.</li>
+      <li>A pass is a real hand-over between two desks. Confiscating fades the item off the student, who slumps, and it shows in the supervisor's hand. Inspecting keeps the student waiting, empty-handed, while you read.</li>
+      <li>Warned students look up, granted requests get a nod, and at the bell pens go down with no snap.</li>
+      <li>Students get up by stepping out of the chair, sit down by lowering beside it, and walk at a calm pace that matches their feet. The bell lets walks finish instead of teleporting anyone.</li>
+      <li>The supervisor walks around chairs, people and bags, stands in the aisle at shared benches, and stays put while reading a sheet.</li>
+      <li>The rules now say what you saw: "Phone seen" when it counts, "Seen earlier" when it no longer does, a second tap before acting on nothing current, and a refused student who stays and asks once more.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. Bags and reaches</h2>
+    <p class="muted">Before, half the students had no bag, but every one of them could still play the bag reach, into empty floor. Now every student has a bag (colour, size and side vary). Where no side is free, it stands under the chair, toward the reaching hand, so part of it shows beside the seat. The reach is aimed at whichever bag it is.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-bag-empty-floor.jpg" alt="A student without a bag bends to empty floor"><figcaption>A student with no bag bends to the floor and comes back with nothing.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-bag_00.jpg" alt="Bag reach to a visible bag beside the chair, and to a bag under the chair"><figcaption>Elite room: the bend ends at the bag beside the chair (top) or the bag under it (bottom).</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-under-chair-zoom.jpg" alt="Under-chair bags peeking out beside the seat"><figcaption>Under-chair bags (Lecture Hall, Maple) show beside the seat, so the reach is never into nothing.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-under_00.jpg" alt="Bag retrieval from a bag under the chair"><figcaption>A sheet out of an under-chair bag, read, and put back into it.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Pockets and under the desk</h2>
+    <p class="muted">Before, the pocket and under-desk reaches were the same bend to the floor as the bag. Now a pocket is the writing hand to the hip with a glance down, and under the desk is a forward head dip with the hands at the desk's edge. A phone checked in the lap stays visible in the lap.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-pocket.jpg" alt="Pocket checks bending to the floor"><figcaption>Pocket tissue, pocket check and a silenced buzz: all a bend to the floor.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-pocket_00.jpg" alt="Pocket reaches at the hip"><figcaption>The phone and the cheat sheet come from the hip pocket and go back there. The tissue is held at the face.</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-under-desk.jpg" alt="Under the desk identical to the bag"><figcaption>Under the desk was frame for frame the bag reach.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-underdesk_00.jpg" alt="Under the desk is a head dip; the phone shows in the lap"><figcaption>A forward head dip to the desk edge, then the phone in the lap (the blue rectangle), clearly not the bag.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Props in hand</h2>
+    <p class="muted">Before, a prop followed the signal, not the hand: paper appeared beside the head before the hand got there, and a phone vanished from the lap in one frame. Now a prop grows into the hand once the reach arrives (0.3 s) and shrinks out where it is put away (0.25 s).</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-props.jpg" alt="Phone pops in and out"><figcaption>The phone pops in, then vanishes from the lap while the hands stay still.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-props_00.jpg" alt="Phone out of the pocket and back"><figcaption>Out of the pocket, used, and back into the pocket.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Passing</h2>
+    <p class="muted">Before, the passer only leaned a little, then a paper appeared in their own lap. Now both students reach across, the item appears at the meeting point in the hand of the student who takes it, and that student reads it. The other reaches with an empty hand, so the room never shows who started it (gameplay-rules AC-11).</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-pass.jpg" alt="Pass not readable"><figcaption>A lean, then a paper from nowhere.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-pass_00.jpg" alt="Hand-over at a shared bench"><figcaption>Evening College bench (1.5 m apart): both reach, the sheet appears in the receiver's hand, and they read it.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Confiscation and inspection</h2>
+    <p class="muted">Confiscating fades the item off the student, who slumps, and the supervisor holds it for a moment. Inspecting pauses the student's arc: they look up with empty hands while the supervisor holds the sheet, and get it back when it is returned. Before, the look up dropped back to the lap after a second. A held gesture now keeps its last frame.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-confiscate.jpg" alt="Confiscation never shown"><figcaption>The audit's confiscation: the phone was simply put away.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-conf_00.jpg" alt="Confiscating paper and phone, inspecting"><figcaption>Taking a sheet and a phone (the slump), and an inspection that holds the look up until the sheet comes back.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-supervisor-holds.jpg" alt="Supervisor holding the phone and the sheet"><figcaption>The supervisor with the confiscated phone (left) and the sheet being inspected (right).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Reactions</h2>
+    <p class="muted">Every reaction comes from what the player did, never from guilt: a warning gets a look up, a granted request gets a nod, a refusal sends the hand back down. The nod was lost at first, because the answered hand was still up for a tick; that is fixed.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-warn.jpg" alt="No reaction to a warning"><figcaption>Warned, and straight back to the paper.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-react_00.jpg" alt="Supplies grant nod, refusal, warn look up"><figcaption>A granted supplies request (the nod), a refused one, and a warning (the look up).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. The bell and teleports</h2>
+    <p class="muted">Before, the bell landed every walker in place, and a seat move teleported the bag the moment it was granted. Now walks finish through "Time's up": someone shown out keeps walking out, a bathroom trip turns back to the desk, and a phone in hand shrinks away. The bag is carried and put down at the new seat. One bug was found and fixed while checking: the bag flew back to the old seat for 0.4 s as the student sat down.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-bell.jpg" alt="Snap at the bell"><figcaption>The bell: the phone vanishes and the body snaps to idle.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-bell.jpg" alt="Walks finish after the bell"><figcaption>National hall, from above, through "Time's up": the removal walks out of the door, and the bathroom trip turns back to its seat.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-bell-props.jpg" alt="Phone shrinks away at the bell"><figcaption>At the bell the phone shrinks out of the hand over a quarter second.</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-bag-teleport.jpg" alt="Bag teleports on a seat move"><figcaption>A seat move: the bag jumped to the new desk before the student stood up.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-relocation.jpg" alt="Bag carried to the new seat"><figcaption>The bag is picked up, carried and put down at the new seat.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-admission.jpg" alt="Turned away student walks out with the bag"><figcaption>The exam starts mid-admission: the student turned away walks out of the door with her bag.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Stand and sit</h2>
+    <p class="muted">Before, a removed student stood up inside the chair and stepped out through it, and an admitted one jumped half a metre sideways and knelt on the seat. Now the body steps sideways out of the chair as it rises, turns on the spot, and sits by lowering beside the chair facing the desk before sliding in.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-standup.jpg" alt="Standing up inside the chair"><figcaption>Legs through the seat, then a 90° turn in one frame.</figcaption></figure>
+      <figure><span class="tag before">Before</span><img src="img/before-sit.jpg" alt="Sideways jump and kneel"><figcaption>A sideways jump onto the chair, kneeling for 0.2 s.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-stand-sit.jpg" alt="Stand up and sit down at a seat move"><figcaption>A seat move, close up: getting up with the bag (top row), and sitting down at the new desk (bottom row).</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. Walk cadence</h2>
+    <p class="muted">Before, walks played at 1.5–2× and read as running. Now the walk clip's rate follows the ground speed (1.7 m/s calm, 1.9 m/s for a removal), so the feet stay planted, children included. The hurried walk is gone indoors; its back foot kicked up to the knee.</p>
+    <div class="pair">
+      <figure><span class="tag before">Before</span><img src="img/before-walk.jpg" alt="Long running strides"><figcaption>The bathroom return, with long strides at a fast cadence.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-walk.jpg" alt="Calm walk"><figcaption>The same trip now, at a calm walk.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>10. Proctor navigation</h2>
+    <p class="muted">The room's navmesh now contains the chairs, seated people and bags (0.05 m cells), and approach spots must clear every one by 0.3 m. At shared benches the supervisor stands in the aisle behind or at the bench end, never inside the neighbour's chair. Walkers and the supervisor give way to each other, and two walkers stuck at one corner no longer walk through each other: the later one steps aside.</p>
+    <div class="pair">
+      <figure><span class="tag after">After</span><img src="img/after-approach-evening.jpg" alt="Approach spots at Evening College benches"><figcaption>Evening College: where the supervisor stops for each student (plan view).</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/after-approach-lecture.jpg" alt="Approach spots in the Lecture Hall"><figcaption>Lecture Hall: the same, at the narrowest benches (1.35 m apart).</figcaption></figure>
+    </div>
+    <p class="muted">Route check over all 16 room layouts, with Track A's bags: 156 seats, 0 with no approach spot, 0 paths through a chair, person or bag; 1,980 walks from beside a chair, 0 touching anything. In five rooms, every approach was reached in play.</p>
+  </section>
+
+  <section>
+    <h2>11. Rules and feedback</h2>
+    <p class="muted">The rules behind the actions now say what the room showed. A phone counts as seen once it has been up for a moment, and the game says so ("Phone seen"). Once that sighting is old, the chip turns to "Seen earlier" and Warn or Remove asks for a second tap. Acting then is "late" (a mixed exam), not wrongful. Someone who stops cheating as you walk over counts as neither missed nor handled. A refused bathroom request holds: the student asks once more, and leaves only after the five-second warning. All captures are the real HUD, in English unless noted.</p>
+    <div class="pair">
+      <figure><span class="tag after">After</span><img src="img/ui-card-states.jpg" alt="Action card: phone seen, seen earlier, warn anyway, remove anyway"><figcaption>The card with a phone just seen (Warn, Confiscate, Remove), the "Seen earlier" chip, then "Warn anyway" and "Remove anyway" with the line asking for a second tap.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/ui-toasts.jpg" alt="Toasts"><figcaption>"Phone seen · Matthew", "Too late · Lucy" (a Take after the item went away) and "Sheet taken · Lucy".</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/ui-must-stay.jpg" alt="Told to stay, asks again, leaves"><figcaption>"Told to stay" on the card; the hand goes up again with the same question; left unanswered, she leaves after the warning, with her bag.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/ui-result-langs.jpg" alt="Result rows in four languages"><figcaption>The new result rows in English, Turkish, Russian and Japanese: they fit without scrolling.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/ui-tablet.jpg" alt="Tablet"><figcaption>Tablet (1536 × 2048): "Remove anyway" and the result card.</figcaption></figure>
+      <figure><span class="tag after">After</span><img src="img/ui-lesson.jpg" alt="Tutorial exam 2 lesson"><figcaption>Tutorial exam 2: the first notes stay out as the supervisor arrives, and Inspect opens them.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tests and limits</h2>
+    <div class="tablewrap"><table id="totals">
+      <thead><tr><th>Suite</th><th>Result</th><th>Notes</th></tr></thead>
+      <tbody><tr><td>EditMode, full</td><td class="ok">4,794 passed · 0 failed</td><td>332 skipped: 209 opt-in probes and captures, 123 per-body fixture variants.</td></tr>
+        <tr><td>PlayMode, full</td><td class="ok">123 passed · 0 failed</td><td>One earlier full run had a single order-dependent failure (TalkSceneTests), which passes alone and in the other full runs.</td></tr>
+        <tr><td>Student prefab build</td><td class="ok">0 errors</td><td>Three letting-go motions are 4.0–4.5 cm a frame against a 4 cm soft target (8 cm is a visible pop).</td></tr>
+        <tr><td>Route check (16 layouts)</td><td class="ok">0 clips</td><td>156 approach spots and 1,980 walks, with every bag and chair.</td></tr>
+        <tr><td>Navmesh build (editor)</td><td class="ok">4.5 ms worst</td><td>Under the 150 ms budget, so the 0.05 m cells stay. The new gesture clips add 4.9 MB of clip memory.</td></tr></tbody>
+    </table></div>
+    <h3>Still open</h3>
+    <ul class="changes" id="open"><li>Looking under the desk reads as a forward head dip, but the hand stays at the desk's edge rather than under the desktop. The bake's desk-clearance pass pushes it back. It is never confused with the bag.</li>
+      <li>On the child and young bodies the look up turns the face to the front, but the head is no higher than while writing, because they write sitting upright.</li>
+      <li>If the supervisor walks up while a phone is in someone's lap, it shrinks away there instead of going back to the pocket. Small, and rare.</li>
+      <li>In Turkish on a tablet, "Sınavdan çıkar" wraps to two lines in the three-button row. It still fits.</li>
+      <li>Seen only in tests, not in captures: the "Sheet returned" toast when walking away from a sheet, the "anyway" labels in Turkish, Russian and Japanese, the "stopped as you came over" result row, and the meeting card's grounds chip.</li>
+      <li>Balance: the phone-sight rule costs careful careers about 4% reputation and 6% coins. Track C's rules give some back (+3–6% coins). Not yet re-measured on the combined build, nor on a phone.</li></ul>
+  </section>
+</div>
+</body>
+</html>
