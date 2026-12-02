@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-02", "author": "ardakabadayi", "slug": "wardrobe", "change": "Wardrobe at wardrobe-talk-fixes 51bb345d: the woman's tops in the Talk gesture after fix_talk.py, with two- and four-bone frames, and the Blazer's tie moved to Fixed after review."},
   {"date": "2026-12-02", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Added New student actions (build 4 playtest): the dropped pen, finishing early, arguing back and the turn back to the paper, captured in Unity with clips."},
   {
     "date": "2026-12-02",
