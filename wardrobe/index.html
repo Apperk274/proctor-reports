@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wardrobe</title>
-<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch playtest-wardrobe (0207a775): man and woman per item, hair, flag outfits, supporter items, preset outfits, and what is not yet captured.">
+<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch playtest-wardrobe (67bbdfe9): man and woman per item, every top in the heavy build, hair, flag outfits, the Style Pack, supporter items, preset outfits, and what is not yet captured.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -167,32 +167,71 @@ nav.toc a { color: var(--accent); }
 <div class="wrap">
 <header>
   <a class="back" href="../">← All reports</a>
-  <span class="eyebrow">Branch playtest-wardrobe · 0207a775 · rendered in Unity on 1 Dec 2026</span>
+  <span class="eyebrow">Branch playtest-wardrobe · 67bbdfe9 · rendered in Unity on 2 Dec 2026</span>
   <h1>Wardrobe</h1>
   <p class="lede">Every wardrobe item as it looks in the game on the <code>playtest-wardrobe</code> branch: main plus the fixes from the play-test of build 4. Each item is shown on the man and the woman, with its in-game English name, its price and its unlock.</p>
-  <p class="muted">All frames are from today's captures, with the current faces and art. Older frames are gone from this page. A frame that was blank or out of date was left out, and items without a current frame are listed under <a href="#missing">Not yet captured</a>. The packs' contents, pipeline and checks have their own report: <a href="../wardrobe-packs/">Wardrobe Packs</a>.</p>
-  <nav class="toc"><a href="#today">What changed today</a><a href="#playtest4">Wardrobe and Shop</a><a href="#tops">Tops</a><a href="#trousers">Trousers</a><a href="#shoes">Shoes</a><a href="#hats">Hats</a><a href="#glasses">Glasses</a><a href="#neck">Neck</a><a href="#wrist">Wrist</a><a href="#badges">Badges and crests</a><a href="#hair">Hair</a><a href="#packs">Country packs</a><a href="#supporter">Supporter</a><a href="#outfits">Preset outfits</a><a href="#missing">Not yet captured</a><a href="#looks-wrong">What looks off</a></nav>
+  <p class="muted">The figure frames are from today's captures, with the current faces and art. Older frames are gone from this page. A frame that was blank or out of date was left out, and items without a current frame are listed under <a href="#missing">Not yet captured</a>. The packs' contents, pipeline and checks have their own report: <a href="../wardrobe-packs/">Wardrobe Packs</a>.</p>
+  <nav class="toc"><a href="#today">What changed today</a><a href="#fixed">Fixed after review</a><a href="#playtest4">Wardrobe and Shop</a><a href="#tops">Tops</a><a href="#heavy">Heavy build</a><a href="#trousers">Trousers</a><a href="#shoes">Shoes</a><a href="#hats">Hats</a><a href="#glasses">Glasses</a><a href="#neck">Neck</a><a href="#wrist">Wrist</a><a href="#badges">Badges and crests</a><a href="#hair">Hair</a><a href="#packs">Country packs</a><a href="#style">Style Pack</a><a href="#supporter">Supporter</a><a href="#outfits">Preset outfits</a><a href="#missing">Not yet captured</a><a href="#looks-wrong">What looks off</a></nav>
 </header>
 <section id="today">
   <div class="section-head"><span class="eyebrow">Summary</span><h2>What changed today</h2>
-  <p class="muted">The <code>playtest-wardrobe</code> branch is main plus five fixes from the play-test of build 4. Each one is shown further down.</p></div>
+  <p class="muted">The <code>playtest-wardrobe</code> branch is main plus five fixes from the play-test of build 4, and the art fixes from the review of those frames. Each one is shown further down.</p></div>
   <ul class="next">
     <li><b>Every tee has the Issued Shirt's shape.</b> The White, Mustard and Brick T-Shirts and all eight flag tees use the Issued Shirt's own mesh, so they match it in every pose and build (<a href="#tees">see the tees</a>).</li>
     <li><b>The country packs are flag-coloured.</b> Every colour in an outfit comes from that country's flag, and no two packs dress alike. The US and French tops are now white, with the flag printed on them (<a href="#packs">see the packs</a>).</li>
     <li><b>The watch sits at the wrist.</b> The Wristwatch and the Gold Watch follow the left wrist in Standing, Talk and Warn (<a href="#wrist">see the wrist</a>).</li>
     <li><b>One tap wears an item.</b> Tapping an owned item wears it, and tapping it again takes it off. Tapping an item you don't own lets you try it on, with a Buy button (<a href="#playtest4">see the flow</a>).</li>
+    <li><b>No white patches, and heavy arms that taper.</b> The Polo's buttons, the Hoodie's drawstrings and pocket, and the woman's tie no longer show white patches. In the heavy build, the arm is fullest on the upper arm and tapers through the elbow (<a href="#fixed">see the fixes</a>).</li>
     <li><b>Pack items stay out of the Wardrobe until you own them.</b> Before you buy a pack, its items appear only in the Shop's Packs tab. Once you own it, they appear in their own sections, marked Owned.</li>
   </ul>
   <div class="cards">
-    <div class="card"><span class="big">73 / 77</span><p>Wardrobe items with a current frame on a figure. 77 is the 76 catalogue items plus the free Issued Shirt. The four missing items are the Style Pack's.</p></div>
+    <div class="card"><span class="big">77 / 77</span><p>Wardrobe items with a current frame on a figure: the 76 catalogue items plus the free Issued Shirt.</p></div>
     <div class="card"><span class="big">13 / 13</span><p>hairstyles: seven for the man, six for the woman.</p></div>
+    <div class="card"><span class="big">22 × 2</span><p>tops in the heavy build, on the man and the woman, standing and mid-gesture.</p></div>
     <div class="card"><span class="big">8</span><p>flag outfits (tee, trousers, sneakers) and eight flag badges, in the average and heavy builds.</p></div>
     <div class="card"><span class="big">6</span><p>preset outfits, front and back, on both bodies.</p></div>
   </div>
 </section>
+<section id="fixed"><div class="section-head"><span class="eyebrow">Fixed after review</span><h2>White patches and heavy arms</h2>
+<p class="muted">Four things from the review of the play-test frames, fixed in the art (<code>fix_details.py</code>, <code>fix_heavy_arms.py</code>, <code>proctor_lib.ARM_TAPER</code>). The before/after strips are Blender renders in the Wardrobe preview's light, before the fix (top row) and after it (bottom row). The frames beside them are from Unity at 67bbdfe9.</p></div>
+<ul class="next">
+<li><b>Polo buttons.</b> The buttons had been stretched and half sunk into the placket, so they showed as jagged white fragments, worst on the woman. Every button is now a small round disc on the placket, the same in every build.</li>
+<li><b>Hoodie.</b> The thin side walls of the drawstrings and the pocket's top edge caught the light and read as white lines. They now shade like the fabric in front of them.</li>
+<li><b>The woman's tie.</b> The white shirt came through the lower half of the tie. The tie now bends with the shirt and sits in front of it, in every build.</li>
+<li><b>Heavy arms.</b> The heavy build's extra bulk now sits on the upper arm and tapers through the elbow and forearm, so there is no bulge at the elbow. This changes the bare arm and 23 tops.</li>
+</ul>
+<h3>Polo Shirt</h3>
+<figure class="wide-fig"><img src="img/fix-top_polo.jpg" alt="Polo Shirt, before and after" loading="lazy"><figcaption><b>Blender, before (top) and after (bottom).</b> Man average, man heavy, woman average, woman heavy.</figcaption></figure>
+<div class="strip">
+<figure><img src="img/detail-top_polo-man-average.jpg" alt="Polo Shirt close, man, average" loading="lazy"><figcaption><b>Unity, man</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_polo-man-heavy.jpg" alt="Polo Shirt close, man, heavy" loading="lazy"><figcaption><b>Unity, man</b>heavy build</figcaption></figure>
+<figure><img src="img/detail-top_polo-woman-average.jpg" alt="Polo Shirt close, woman, average" loading="lazy"><figcaption><b>Unity, woman</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_polo-woman-heavy.jpg" alt="Polo Shirt close, woman, heavy" loading="lazy"><figcaption><b>Unity, woman</b>heavy build</figcaption></figure>
+</div>
+<h3>Hoodie</h3>
+<figure class="wide-fig"><img src="img/fix-top_hoodie.jpg" alt="Hoodie, before and after" loading="lazy"><figcaption><b>Blender, before (top) and after (bottom).</b> Man average, man heavy, woman average, woman heavy.</figcaption></figure>
+<div class="strip">
+<figure><img src="img/detail-top_hoodie-man-average.jpg" alt="Hoodie close, man, average" loading="lazy"><figcaption><b>Unity, man</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_hoodie-man-heavy.jpg" alt="Hoodie close, man, heavy" loading="lazy"><figcaption><b>Unity, man</b>heavy build</figcaption></figure>
+<figure><img src="img/detail-top_hoodie-woman-average.jpg" alt="Hoodie close, woman, average" loading="lazy"><figcaption><b>Unity, woman</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_hoodie-woman-heavy.jpg" alt="Hoodie close, woman, heavy" loading="lazy"><figcaption><b>Unity, woman</b>heavy build</figcaption></figure>
+</div>
+<h3>Shirt & Tie</h3>
+<figure class="wide-fig"><img src="img/fix-top_shirt_tie.jpg" alt="Shirt &amp; Tie, before and after" loading="lazy"><figcaption><b>Blender, before (top) and after (bottom).</b> Man average, man heavy, woman average, woman heavy.</figcaption></figure>
+<div class="strip">
+<figure><img src="img/detail-top_shirt_tie-man-average.jpg" alt="Shirt &amp; Tie close, man, average" loading="lazy"><figcaption><b>Unity, man</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_shirt_tie-man-heavy.jpg" alt="Shirt &amp; Tie close, man, heavy" loading="lazy"><figcaption><b>Unity, man</b>heavy build</figcaption></figure>
+<figure><img src="img/detail-top_shirt_tie-woman-average.jpg" alt="Shirt &amp; Tie close, woman, average" loading="lazy"><figcaption><b>Unity, woman</b>average build</figcaption></figure>
+<figure><img src="img/detail-top_shirt_tie-woman-heavy.jpg" alt="Shirt &amp; Tie close, woman, heavy" loading="lazy"><figcaption><b>Unity, woman</b>heavy build</figcaption></figure>
+</div>
+<h3>Heavy arms</h3>
+<figure class="wide-fig"><img src="img/fix-arm-man.jpg" alt="Heavy arm before and after, man" loading="lazy"><figcaption><b>Blender, the man's arm.</b> Top row: average build. Middle: heavy before, with the bulk at the elbow and forearm. Bottom: heavy after, fullest on the upper arm.</figcaption></figure>
+<figure class="wide-fig"><img src="img/fix-arm-woman.jpg" alt="Heavy arm before and after, woman" loading="lazy"><figcaption><b>Blender, the woman's arm.</b> Top row: average build. Middle: heavy before, with the bulk at the elbow and forearm. Bottom: heavy after, fullest on the upper arm.</figcaption></figure>
+<p class="small muted">In Unity, every top in the heavy build is under <a href="#heavy">Heavy build</a>.</p>
+</section>
 <section id="playtest4">
   <div class="section-head"><span class="eyebrow">In the game · 720 × 1560, Dark</span><h2>The Wardrobe and the Shop</h2>
-  <p class="muted">The play-test flow in English, captured in the editor past onboarding. The tiles' names and prices are those in the catalogue below.</p></div>
+  <p class="muted">The play-test flow in English, captured in the editor past onboarding, at 0207a775 (the art fixes since then do not touch these screens). The tiles' names and prices are those in the catalogue below.</p></div>
   <div class="phones">
 <figure><img src="img/ui-en-01-clothes-tops.jpg" alt="Clothes tab" loading="lazy"><figcaption><b>Clothes tab</b>The Issued Shirt is worn, and the White and Mustard T-Shirts are owned. Locked items show a padlock and their price.</figcaption></figure>
 <figure><img src="img/ui-en-02-one-tap-wears.jpg" alt="One tap wears" loading="lazy"><figcaption><b>One tap wears</b>A single tap on the White T-Shirt wears it. The bar says “tap again to take it off”.</figcaption></figure>
@@ -225,7 +264,7 @@ nav.toc a { color: var(--accent); }
 </section>
 <section id="tops">
   <div class="section-head"><span class="eyebrow">Slot · Top</span><h2>Tops <span class="count">12</span></h2>
-  <p class="muted">In each frame, the trousers and shoes are the body's defaults. Pack tops (Slate Shirt, Tweed Jacket, the flag tees) are under <a href="#packs">Country packs</a>, <a href="#supporter">Supporter</a> and <a href="#missing">Not yet captured</a>.</p></div>
+  <p class="muted">In each frame, the trousers and shoes are the body's defaults. Pack tops are under <a href="#style">Style Pack</a> (Slate Shirt), <a href="#supporter">Supporter</a> (Tweed Jacket) and <a href="#packs">Country packs</a> (the flag tees). Every top in the heavy build is under <a href="#heavy">Heavy build</a>.</p></div>
 <div class="items">
 <figure class="item" id="top_issued"><h3>Issued Shirt</h3><div class="meta"><span>free</span><span>default</span><span><span class="id"><code>top_issued</code></span></span></div>
   <div class="shots"><img src="img/item-hat_cap-male.jpg" alt="Issued Shirt on the man (with a cap)" loading="lazy"><img src="img/item-hat_cap-female.jpg" alt="Issued Shirt on the woman (with a cap)" loading="lazy"></div>
@@ -253,6 +292,118 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/tees-side-man-heavy.jpg" alt="Tees from the side, man, heavy" loading="lazy"><figcaption><b>Man, heavy build</b>side</figcaption></figure>
 <figure><img src="img/tees-side-woman-average.jpg" alt="Tees from the side, woman, average" loading="lazy"><figcaption><b>Woman, average build</b>side</figcaption></figure>
 <figure><img src="img/tees-side-woman-heavy.jpg" alt="Tees from the side, woman, heavy" loading="lazy"><figcaption><b>Woman, heavy build</b>side</figcaption></figure>
+</div></section>
+<section id="heavy"><div class="section-head"><span class="eyebrow">Build · heavy</span><h2>Every top in the heavy build <span class="count">22</span></h2>
+<p class="muted">Each top in the heavy build, waist up from the front, so the arms' outline shows: the bare arm under the tees, the sleeve over it elsewhere. The arm is fullest on the upper arm and tapers through the elbow. Below, every top mid-gesture (Talk), with the elbow bent.</p></div>
+<h3>Man, standing</h3><div class="strip">
+<figure><img src="img/heavy-arms-top_issued-man.jpg" alt="Issued Shirt, heavy, man" loading="lazy"><figcaption><b>Issued Shirt</b><code>top_issued</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_white-man.jpg" alt="White T-Shirt, heavy, man" loading="lazy"><figcaption><b>White T-Shirt</b><code>top_tee_white</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_mustard-man.jpg" alt="Mustard T-Shirt, heavy, man" loading="lazy"><figcaption><b>Mustard T-Shirt</b><code>top_tee_mustard</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_brick-man.jpg" alt="Brick T-Shirt, heavy, man" loading="lazy"><figcaption><b>Brick T-Shirt</b><code>top_tee_brick</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_navy-man.jpg" alt="Navy Shirt, heavy, man" loading="lazy"><figcaption><b>Navy Shirt</b><code>shirt_navy</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_charcoal-man.jpg" alt="Charcoal Shirt, heavy, man" loading="lazy"><figcaption><b>Charcoal Shirt</b><code>shirt_charcoal</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_polo-man.jpg" alt="Polo Shirt, heavy, man" loading="lazy"><figcaption><b>Polo Shirt</b><code>top_polo</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_sweater-man.jpg" alt="Sweater, heavy, man" loading="lazy"><figcaption><b>Sweater</b><code>top_sweater</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_hoodie-man.jpg" alt="Hoodie, heavy, man" loading="lazy"><figcaption><b>Hoodie</b><code>top_hoodie</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_shirt_tie-man.jpg" alt="Shirt &amp; Tie, heavy, man" loading="lazy"><figcaption><b>Shirt & Tie</b><code>top_shirt_tie</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_cardigan-man.jpg" alt="Cardigan, heavy, man" loading="lazy"><figcaption><b>Cardigan</b><code>top_cardigan</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_blazer-man.jpg" alt="Blazer, heavy, man" loading="lazy"><figcaption><b>Blazer</b><code>top_blazer</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_slate-man.jpg" alt="Slate Shirt, heavy, man" loading="lazy"><figcaption><b>Slate Shirt</b><code>shirt_slate</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tweed-man.jpg" alt="Tweed Jacket, heavy, man" loading="lazy"><figcaption><b>Tweed Jacket</b><code>top_tweed</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tr_flag-man.jpg" alt="Türkiye Tee, heavy, man" loading="lazy"><figcaption><b>Türkiye Tee</b><code>top_tr_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_us_flag-man.jpg" alt="USA Tee, heavy, man" loading="lazy"><figcaption><b>USA Tee</b><code>top_us_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_uk_flag-man.jpg" alt="UK Tee, heavy, man" loading="lazy"><figcaption><b>UK Tee</b><code>top_uk_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_es_flag-man.jpg" alt="Spain Tee, heavy, man" loading="lazy"><figcaption><b>Spain Tee</b><code>top_es_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_fr_flag-man.jpg" alt="France Tee, heavy, man" loading="lazy"><figcaption><b>France Tee</b><code>top_fr_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_br_flag-man.jpg" alt="Brazil Tee, heavy, man" loading="lazy"><figcaption><b>Brazil Tee</b><code>top_br_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_ru_flag-man.jpg" alt="Russia Tee, heavy, man" loading="lazy"><figcaption><b>Russia Tee</b><code>top_ru_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_jp_flag-man.jpg" alt="Japan Tee, heavy, man" loading="lazy"><figcaption><b>Japan Tee</b><code>top_jp_flag</code></figcaption></figure>
+</div>
+<h3>Woman, standing</h3><div class="strip">
+<figure><img src="img/heavy-arms-top_issued-woman.jpg" alt="Issued Shirt, heavy, woman" loading="lazy"><figcaption><b>Issued Shirt</b><code>top_issued</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_white-woman.jpg" alt="White T-Shirt, heavy, woman" loading="lazy"><figcaption><b>White T-Shirt</b><code>top_tee_white</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_mustard-woman.jpg" alt="Mustard T-Shirt, heavy, woman" loading="lazy"><figcaption><b>Mustard T-Shirt</b><code>top_tee_mustard</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tee_brick-woman.jpg" alt="Brick T-Shirt, heavy, woman" loading="lazy"><figcaption><b>Brick T-Shirt</b><code>top_tee_brick</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_navy-woman.jpg" alt="Navy Shirt, heavy, woman" loading="lazy"><figcaption><b>Navy Shirt</b><code>shirt_navy</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_charcoal-woman.jpg" alt="Charcoal Shirt, heavy, woman" loading="lazy"><figcaption><b>Charcoal Shirt</b><code>shirt_charcoal</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_polo-woman.jpg" alt="Polo Shirt, heavy, woman" loading="lazy"><figcaption><b>Polo Shirt</b><code>top_polo</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_sweater-woman.jpg" alt="Sweater, heavy, woman" loading="lazy"><figcaption><b>Sweater</b><code>top_sweater</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_hoodie-woman.jpg" alt="Hoodie, heavy, woman" loading="lazy"><figcaption><b>Hoodie</b><code>top_hoodie</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_shirt_tie-woman.jpg" alt="Shirt &amp; Tie, heavy, woman" loading="lazy"><figcaption><b>Shirt & Tie</b><code>top_shirt_tie</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_cardigan-woman.jpg" alt="Cardigan, heavy, woman" loading="lazy"><figcaption><b>Cardigan</b><code>top_cardigan</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_blazer-woman.jpg" alt="Blazer, heavy, woman" loading="lazy"><figcaption><b>Blazer</b><code>top_blazer</code></figcaption></figure>
+<figure><img src="img/heavy-arms-shirt_slate-woman.jpg" alt="Slate Shirt, heavy, woman" loading="lazy"><figcaption><b>Slate Shirt</b><code>shirt_slate</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tweed-woman.jpg" alt="Tweed Jacket, heavy, woman" loading="lazy"><figcaption><b>Tweed Jacket</b><code>top_tweed</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_tr_flag-woman.jpg" alt="Türkiye Tee, heavy, woman" loading="lazy"><figcaption><b>Türkiye Tee</b><code>top_tr_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_us_flag-woman.jpg" alt="USA Tee, heavy, woman" loading="lazy"><figcaption><b>USA Tee</b><code>top_us_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_uk_flag-woman.jpg" alt="UK Tee, heavy, woman" loading="lazy"><figcaption><b>UK Tee</b><code>top_uk_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_es_flag-woman.jpg" alt="Spain Tee, heavy, woman" loading="lazy"><figcaption><b>Spain Tee</b><code>top_es_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_fr_flag-woman.jpg" alt="France Tee, heavy, woman" loading="lazy"><figcaption><b>France Tee</b><code>top_fr_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_br_flag-woman.jpg" alt="Brazil Tee, heavy, woman" loading="lazy"><figcaption><b>Brazil Tee</b><code>top_br_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_ru_flag-woman.jpg" alt="Russia Tee, heavy, woman" loading="lazy"><figcaption><b>Russia Tee</b><code>top_ru_flag</code></figcaption></figure>
+<figure><img src="img/heavy-arms-top_jp_flag-woman.jpg" alt="Japan Tee, heavy, woman" loading="lazy"><figcaption><b>Japan Tee</b><code>top_jp_flag</code></figcaption></figure>
+</div>
+<h3>Man, Talk gesture</h3><div class="strip">
+<figure><img src="img/heavy-talk-top_issued-man.jpg" alt="Issued Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Issued Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_white-man.jpg" alt="White T-Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>White T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_mustard-man.jpg" alt="Mustard T-Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Mustard T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_brick-man.jpg" alt="Brick T-Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Brick T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_navy-man.jpg" alt="Navy Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Navy Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_charcoal-man.jpg" alt="Charcoal Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Charcoal Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_polo-man.jpg" alt="Polo Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Polo Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_sweater-man.jpg" alt="Sweater, heavy, man, Talk" loading="lazy"><figcaption><b>Sweater</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_hoodie-man.jpg" alt="Hoodie, heavy, man, Talk" loading="lazy"><figcaption><b>Hoodie</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_shirt_tie-man.jpg" alt="Shirt &amp; Tie, heavy, man, Talk" loading="lazy"><figcaption><b>Shirt & Tie</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_cardigan-man.jpg" alt="Cardigan, heavy, man, Talk" loading="lazy"><figcaption><b>Cardigan</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_blazer-man.jpg" alt="Blazer, heavy, man, Talk" loading="lazy"><figcaption><b>Blazer</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_slate-man.jpg" alt="Slate Shirt, heavy, man, Talk" loading="lazy"><figcaption><b>Slate Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tweed-man.jpg" alt="Tweed Jacket, heavy, man, Talk" loading="lazy"><figcaption><b>Tweed Jacket</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tr_flag-man.jpg" alt="Türkiye Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Türkiye Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_us_flag-man.jpg" alt="USA Tee, heavy, man, Talk" loading="lazy"><figcaption><b>USA Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_uk_flag-man.jpg" alt="UK Tee, heavy, man, Talk" loading="lazy"><figcaption><b>UK Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_es_flag-man.jpg" alt="Spain Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Spain Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_fr_flag-man.jpg" alt="France Tee, heavy, man, Talk" loading="lazy"><figcaption><b>France Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_br_flag-man.jpg" alt="Brazil Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Brazil Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_ru_flag-man.jpg" alt="Russia Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Russia Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_jp_flag-man.jpg" alt="Japan Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Japan Tee</b>Talk</figcaption></figure>
+</div>
+<h3>Woman, Talk gesture</h3><div class="strip">
+<figure><img src="img/heavy-talk-top_issued-woman.jpg" alt="Issued Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Issued Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_white-woman.jpg" alt="White T-Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>White T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_mustard-woman.jpg" alt="Mustard T-Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Mustard T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tee_brick-woman.jpg" alt="Brick T-Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Brick T-Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_navy-woman.jpg" alt="Navy Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Navy Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_charcoal-woman.jpg" alt="Charcoal Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Charcoal Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_polo-woman.jpg" alt="Polo Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Polo Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_sweater-woman.jpg" alt="Sweater, heavy, woman, Talk" loading="lazy"><figcaption><b>Sweater</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_hoodie-woman.jpg" alt="Hoodie, heavy, woman, Talk" loading="lazy"><figcaption><b>Hoodie</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_shirt_tie-woman.jpg" alt="Shirt &amp; Tie, heavy, woman, Talk" loading="lazy"><figcaption><b>Shirt & Tie</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_cardigan-woman.jpg" alt="Cardigan, heavy, woman, Talk" loading="lazy"><figcaption><b>Cardigan</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_blazer-woman.jpg" alt="Blazer, heavy, woman, Talk" loading="lazy"><figcaption><b>Blazer</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-shirt_slate-woman.jpg" alt="Slate Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Slate Shirt</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tweed-woman.jpg" alt="Tweed Jacket, heavy, woman, Talk" loading="lazy"><figcaption><b>Tweed Jacket</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_tr_flag-woman.jpg" alt="Türkiye Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>Türkiye Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_us_flag-woman.jpg" alt="USA Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>USA Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_uk_flag-woman.jpg" alt="UK Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>UK Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_es_flag-woman.jpg" alt="Spain Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>Spain Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_fr_flag-woman.jpg" alt="France Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>France Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_br_flag-woman.jpg" alt="Brazil Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>Brazil Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_ru_flag-woman.jpg" alt="Russia Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>Russia Tee</b>Talk</figcaption></figure>
+<figure><img src="img/heavy-talk-top_jp_flag-woman.jpg" alt="Japan Tee, heavy, woman, Talk" loading="lazy"><figcaption><b>Japan Tee</b>Talk</figcaption></figure>
+</div>
+<h3>Front and side, full length</h3><div class="strip">
+<figure><img src="img/heavy-full-top_issued-man.jpg" alt="Issued Shirt, heavy, man, side and front" loading="lazy"><figcaption><b>Issued Shirt</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_polo-man.jpg" alt="Polo Shirt, heavy, man, side and front" loading="lazy"><figcaption><b>Polo Shirt</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_hoodie-man.jpg" alt="Hoodie, heavy, man, side and front" loading="lazy"><figcaption><b>Hoodie</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_shirt_tie-man.jpg" alt="Shirt &amp; Tie, heavy, man, side and front" loading="lazy"><figcaption><b>Shirt & Tie</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_blazer-man.jpg" alt="Blazer, heavy, man, side and front" loading="lazy"><figcaption><b>Blazer</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_sweater-man.jpg" alt="Sweater, heavy, man, side and front" loading="lazy"><figcaption><b>Sweater</b>man, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_issued-woman.jpg" alt="Issued Shirt, heavy, woman, side and front" loading="lazy"><figcaption><b>Issued Shirt</b>woman, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_polo-woman.jpg" alt="Polo Shirt, heavy, woman, side and front" loading="lazy"><figcaption><b>Polo Shirt</b>woman, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_hoodie-woman.jpg" alt="Hoodie, heavy, woman, side and front" loading="lazy"><figcaption><b>Hoodie</b>woman, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_shirt_tie-woman.jpg" alt="Shirt &amp; Tie, heavy, woman, side and front" loading="lazy"><figcaption><b>Shirt & Tie</b>woman, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_blazer-woman.jpg" alt="Blazer, heavy, woman, side and front" loading="lazy"><figcaption><b>Blazer</b>woman, side and front</figcaption></figure>
+<figure><img src="img/heavy-full-top_sweater-woman.jpg" alt="Sweater, heavy, woman, side and front" loading="lazy"><figcaption><b>Sweater</b>woman, side and front</figcaption></figure>
 </div></section>
 <section id="trousers"><div class="section-head"><span class="eyebrow">Slot · Trousers</span><h2>Trousers <span class="count">3</span></h2><p class="muted">Without a pair bought, the figure wears the body's default dark trousers (not a catalogue item). The Slate and flag trousers come from packs.</p></div><div class="items">
 <figure class="item" id="trousers_jeans"><h3>Jeans</h3><div class="meta"><span>70 coins</span><span><span class="id"><code>trousers_jeans</code></span></span></div><div class="shots"><img src="img/item-trousers_jeans-male.jpg" alt="Jeans on the man" loading="lazy"><img src="img/item-trousers_jeans-female.jpg" alt="Jeans on the woman" loading="lazy"></div></figure>
@@ -361,7 +512,7 @@ nav.toc a { color: var(--accent); }
 <tr><td>Russia</td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code></td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code> <span class="sw" style="background:#0039A6"></span><code>#0039A6</code> <span class="sw" style="background:#D52B1E"></span><code>#D52B1E</code></td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code></td><td><span class="sw" style="background:#0039A6"></span><code>#0039A6</code> <span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code></td></tr>
 <tr><td>Japan</td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code></td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code> <span class="sw" style="background:#BC002D"></span><code>#BC002D</code> <span class="sw" style="background:#BC002D"></span><code>#BC002D</code></td><td><span class="sw" style="background:#BC002D"></span><code>#BC002D</code></td><td><span class="sw" style="background:#F5F5F2"></span><code>#F5F5F2</code> <span class="sw" style="background:#BC002D"></span><code>#BC002D</code></td></tr>
 </tbody></table></div>
-<p class="small muted">Values from <code>CosmeticAppearance.FlagOutfit</code> and <code>build_flag_tops.py</code> at 0207a775. White is the shared off-white <code>#F5F5F2</code>, so the Türkiye, UK and Russia trousers are the only ones that match.</p>
+<p class="small muted">Values from <code>CosmeticAppearance.FlagOutfit</code> and <code>build_flag_tops.py</code> at 67bbdfe9. White is the shared off-white <code>#F5F5F2</code>, so the Türkiye, UK and Russia trousers are the only ones that match.</p>
 <div class="note"><b>The US trousers read slightly purple.</b><p>They are the flag's canton blue, <code>#3C3B6E</code>, exactly as specified. Under the game's lighting, though, this dark, slightly red-leaning navy looks violet next to the white tee (see the close-ups). If it should read as navy, a bluer value would fix it, but it would no longer be the flag's own colour.</p></div>
 <div class="pair">
 <figure><img src="img/us-close-man-average.jpg" alt="USA outfit close, man, average" loading="lazy"><figcaption><b>USA, man, average build</b>close</figcaption></figure>
@@ -393,6 +544,23 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/m137-05-pack-sheet-tr.jpg" alt="Türkiye Pack sheet" loading="lazy"><figcaption><b>Türkiye Pack sheet</b>The sheet lists the pack's four items and its exam names.</figcaption></figure>
 <figure><img src="img/m137-14-classroom-flag-tr.jpg" alt="Classroom with the Türkiye flag" loading="lazy"><figcaption><b>Classroom flag</b>With Türkiye exam names chosen, the classroom shows the Türkiye flag.</figcaption></figure>
 </div></section>
+<section id="style"><div class="section-head"><span class="eyebrow">Real money · Style Pack</span><h2>Style Pack <span class="count">4</span></h2>
+<p class="muted">The Style Pack: Slate Shirt, Slate Trousers, Polished Shoes and the Enamel Badge. Each item alone in the Wardrobe preview, then the whole set worn in the average and heavy builds.</p></div><div class="items">
+<figure class="item" id="shirt_slate"><h3>Slate Shirt</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Top</span><span><span class="id"><code>shirt_slate</code></span></span></div><div class="shots"><img src="img/item-shirt_slate-male.jpg" alt="Slate Shirt on the man" loading="lazy"><img src="img/item-shirt_slate-female.jpg" alt="Slate Shirt on the woman" loading="lazy"></div></figure>
+<figure class="item" id="trousers_slate"><h3>Slate Trousers</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Trousers</span><span><span class="id"><code>trousers_slate</code></span></span></div><div class="shots"><img src="img/item-trousers_slate-male.jpg" alt="Slate Trousers on the man" loading="lazy"><img src="img/item-trousers_slate-female.jpg" alt="Slate Trousers on the woman" loading="lazy"></div></figure>
+<figure class="item" id="shoes_polished"><h3>Polished Shoes</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Shoes</span><span><span class="id"><code>shoes_polished</code></span></span></div><div class="shots"><img src="img/item-shoes_polished-male.jpg" alt="Polished Shoes on the man" loading="lazy"><img src="img/item-shoes_polished-female.jpg" alt="Polished Shoes on the woman" loading="lazy"></div></figure>
+<figure class="item" id="badge_enamel"><h3>Enamel Badge</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Badge</span><span><span class="id"><code>badge_enamel</code></span></span></div><div class="shots"><img src="img/item-badge_enamel-male.jpg" alt="Enamel Badge on the man" loading="lazy"><img src="img/item-badge_enamel-female.jpg" alt="Enamel Badge on the woman" loading="lazy"></div></figure>
+</div><h3>The set worn</h3><div class="pair">
+<figure><img src="img/style-man-average.jpg" alt="Style Pack, man, average" loading="lazy"><figcaption><b>Man, average build</b>back and front</figcaption></figure>
+<figure><img src="img/style-man-heavy.jpg" alt="Style Pack, man, heavy" loading="lazy"><figcaption><b>Man, heavy build</b>back and front</figcaption></figure>
+<figure><img src="img/style-woman-average.jpg" alt="Style Pack, woman, average" loading="lazy"><figcaption><b>Woman, average build</b>back and front</figcaption></figure>
+<figure><img src="img/style-woman-heavy.jpg" alt="Style Pack, woman, heavy" loading="lazy"><figcaption><b>Woman, heavy build</b>back and front</figcaption></figure>
+</div><div class="strip">
+<figure><img src="img/style-badge-man.jpg" alt="Enamel Badge close, man" loading="lazy"><figcaption><b>Enamel Badge</b>man, close</figcaption></figure>
+<figure><img src="img/style-feet-man.jpg" alt="Slate Trousers and Polished Shoes, man" loading="lazy"><figcaption><b>Trousers and shoes</b>man, close</figcaption></figure>
+<figure><img src="img/style-badge-woman.jpg" alt="Enamel Badge close, woman" loading="lazy"><figcaption><b>Enamel Badge</b>woman, close</figcaption></figure>
+<figure><img src="img/style-feet-woman.jpg" alt="Slate Trousers and Polished Shoes, woman" loading="lazy"><figcaption><b>Trousers and shoes</b>woman, close</figcaption></figure>
+</div></section>
 <section id="supporter"><div class="section-head"><span class="eyebrow">Real money · $4.99</span><h2>Supporter items <span class="count">4</span></h2>
 <p class="muted">The Supporter Pack: Supporter Badge (gold shield), Tweed Jacket, Gold Glasses and Gold Watch. They are worn together below. The Gold Watch alone is under <a href="#wrist">Wrist</a>.</p></div>
 <div class="pair">
@@ -419,22 +587,15 @@ nav.toc a { color: var(--accent); }
 <figure class="combo" id="outfit-graduation"><h3>Graduation</h3><div class="shots four"><img src="img/outfit-graduation-male.jpg" alt="Graduation, man, front" loading="lazy"><img src="img/outfit-graduation-male-back.jpg" alt="Graduation, man, back" loading="lazy"><img src="img/outfit-graduation-female.jpg" alt="Graduation, woman, front" loading="lazy"><img src="img/outfit-graduation-female-back.jpg" alt="Graduation, woman, back" loading="lazy"></div><p class="small muted">Man front, man back, woman front, woman back.</p></figure>
 </div></section>
 <section id="missing"><div class="section-head"><span class="eyebrow">Gaps</span><h2>Not yet captured</h2>
-<p class="muted">These items or views have no frame from today's branch. No older frame is used in their place.</p></div>
-<div class="items">
-<figure class="item missing" id="shirt_slate"><h3>Slate Shirt</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Top</span><span><span class="id"><code>shirt_slate</code></span></span></div><div class="gap">Not yet captured</div><p class="small muted">Only its Shop tile icon, in the Packs tab.</p></figure>
-<figure class="item missing" id="trousers_slate"><h3>Slate Trousers</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Trousers</span><span><span class="id"><code>trousers_slate</code></span></span></div><div class="gap">Not yet captured</div><p class="small muted">Only its Shop tile icon.</p></figure>
-<figure class="item missing" id="shoes_polished"><h3>Polished Shoes</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Shoes</span><span><span class="id"><code>shoes_polished</code></span></span></div><div class="gap">Not yet captured</div><p class="small muted">Only its Shop tile icon.</p></figure>
-<figure class="item missing" id="badge_enamel"><h3>Enamel Badge</h3><div class="meta"><span>Style Pack</span><span>real money</span><span>Badge</span><span><span class="id"><code>badge_enamel</code></span></span></div><div class="gap">Not yet captured</div><p class="small muted">Only its Shop tile icon.</p></figure>
-</div>
+<p class="muted">Every item now has a frame. These views have none from today's branch, and no older frame is used in their place.</p></div>
 <div class="table-wrap"><table><thead><tr><th>What</th><th class="wrap">What exists today</th><th class="wrap">Missing</th></tr></thead><tbody>
-<tr><td class="wrap"><b>Style Pack: Slate Shirt, Slate Trousers, Polished Shoes, Enamel Badge</b></td><td class="wrap">Shop tile icons only</td><td class="wrap">All four on a figure, man and woman</td></tr>
 <tr><td class="wrap"><b>Tweed Jacket</b></td><td class="wrap">The set, waist up, from the front three-quarter view</td><td class="wrap">Full length, back, and with other trousers</td></tr>
 <tr><td class="wrap"><b>Gold Glasses</b></td><td class="wrap">Worn with the set</td><td class="wrap">Alone, and a face close-up</td></tr>
 <tr><td class="wrap"><b>Supporter Badge</b></td><td class="wrap">Chest close-ups</td><td class="wrap">A full figure</td></tr>
 <tr><td class="wrap"><b>Flag trousers and sneakers (8 + 8)</b></td><td class="wrap">The outfit lineups and the US close-ups</td><td class="wrap">A close or solo frame of each, and back views</td></tr>
 <tr><td class="wrap"><b>Issued Shirt</b></td><td class="wrap">The base under every frame, and in the tee lineups</td><td class="wrap">A frame of it alone in the item format</td></tr>
-<tr><td class="wrap"><b>Slim build</b></td><td class="wrap">—</td><td class="wrap">Not a single frame. Every item is shown in average; tees, flag outfits, flag badges and watches in heavy too</td></tr>
-<tr><td class="wrap"><b>Heavy build, other items</b></td><td class="wrap">Tees, flag outfits, flag badges, watches</td><td class="wrap">All other tops, trousers, shoes, hats, glasses, pins, crests, hair and presets</td></tr>
+<tr><td class="wrap"><b>Slim build</b></td><td class="wrap">—</td><td class="wrap">Not a single frame. Every item is shown in average; every top, the Style Pack, flag outfits, flag badges and watches in heavy too</td></tr>
+<tr><td class="wrap"><b>Heavy build, other items</b></td><td class="wrap">Every top, the Style Pack, flag outfits, flag badges, watches</td><td class="wrap">Coin trousers, shoes, hats, glasses, pins, crests, hair and presets</td></tr>
 <tr><td class="wrap"><b>Back views</b></td><td class="wrap">The six preset outfits</td><td class="wrap">Every single item and the flag outfits</td></tr>
 <tr><td class="wrap"><b>Hair colours</b></td><td class="wrap">Brown only</td><td class="wrap">Black, fair, auburn, grey and white</td></tr>
 <tr><td class="wrap"><b>Style Pack sheet, Supporter sheet</b></td><td class="wrap">The Türkiye sheet</td><td class="wrap">The other packs' sheets in the Shop</td></tr>
@@ -449,8 +610,11 @@ nav.toc a { color: var(--accent); }
 <li><b>The woman's default shoes look like bare feet.</b> In the play-test figures (dark background), the woman's default low flats show the top of the foot and read as bare feet at small size.</li>
 <li><b>Capture names that don't match the frame.</b> <code>09-owned-pack-top-worn</code> shows the Badges tab with the Türkiye badge owned, and the figure in the Mustard T-Shirt, so no pack top is worn. <code>05-unowned-try-on-buy</code> has the preview scrolled away, so the try-on can't be seen. Neither is a game bug; the frames show less than their names say.</li>
 <li><b>Russian Style Pack line is cut off.</b> In the Russian Shop, the Style Pack's contents line ends “Начищенные туфли +”, so the Enamel Badge is cut off by the line limit. English, Turkish and Japanese fit.</li>
+<li><b>A white sliver on the woman's tie in Talk.</b> Standing, the tie is clear of the shirt. In the Talk gesture, a thin white sliver still shows on the tie's upper middle, in both builds (<a href="#heavy">Talk frames</a>).</li>
+<li><b>Skin through the woman's Polo sleeve in Talk.</b> In the Talk gesture, a band of skin shows through her right Polo sleeve, in the average and heavy builds alike, so it is not from the heavy-arm change.</li>
+<li><b>The woman's Blazer tie breaks through.</b> Below the Blazer's V, red shards of its tie come through the jacket, on the woman only. It is in the 0207a775 frames too. In Talk, the woman's Blazer, Cardigan and Tweed Jacket openings also lose their shape.</li>
 <li><b>Russia is almost all white.</b> White tee, white trousers, blue sneakers. This follows the rule (every colour from the flag), but it is the plainest pack.</li>
-</ul><p class="small muted">Apart from these, no blank areas, missing textures or obvious clipping showed up at the sizes reviewed, and every tee keeps the Issued Shirt's outline in the heavy build.</p></section>
+</ul><p class="small muted">Apart from these, no blank areas, missing textures or obvious clipping showed up at the sizes reviewed, every tee keeps the Issued Shirt's outline in the heavy build, and no top shows a bulge at the elbow.</p></section>
 </div>
 </body>
 </html>

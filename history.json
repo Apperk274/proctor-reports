@@ -1,4 +1,10 @@
 [
+  {
+    "date": "2026-12-02",
+    "author": "ardakabadayi",
+    "slug": "wardrobe",
+    "change": "Updated to playtest-wardrobe 67bbdfe9: the polo, hoodie, tie and heavy-arm fixes with before and after, every top in the heavy build, and the Style Pack."
+  },
   {"date": "2026-12-01", "author": "ardakabadayi", "slug": "ui-qa-playthrough", "change": "Added Playtest fixes (build 4): the Career chart, Observe lines, the brief, the door hint and lessons, half pay for an empty room and the Review closed notice, rendered in four languages."},
   {"date": "2026-12-01", "author": "ardakabadayi", "slug": "wardrobe", "change": "Rebuilt the report from today's playtest-wardrobe renders: every item on both bodies, flag outfits with colours, supporter items, presets, and a list of what is not yet captured."},
   {"date": "2026-12-01", "author": "ardakabadayi", "slug": "wardrobe-packs", "change": "The flag outfits are now engine renders in their flag-only colours (the US top white), and pack looks stay out of the Wardrobe until owned."},
