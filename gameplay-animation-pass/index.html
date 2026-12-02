@@ -40,6 +40,8 @@ p { margin: 0; max-width: 72ch; }
 code { font-family: var(--mono); font-size: 0.85em; background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
 header { padding-block: 40px 0; display: grid; gap: 16px; }
 .lede { color: var(--muted); font-size: 1.1rem; }
+.lede a { color: var(--accent); border-radius: 3px; }
+.lede a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 section { display: grid; gap: 18px; }
 .back { justify-self: start; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-radius: 3px; }
 .back:hover { text-decoration: underline; }
@@ -74,7 +76,7 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
       paper out of thin air. People walked like they were jogging, sat down by sliding sideways onto the chair, and the
       bell teleported anyone still walking. This pass fixes the room's animation, its movement and the rules behind the
       player's actions. Everything below is from in-game captures of the current build, at the real gameplay camera
-      unless noted.</p>
+      unless noted. <a href="#new-actions">Section 13</a> covers the new student actions from the build 4 playtest.</p>
   </header>
 
   <section>
@@ -239,6 +241,79 @@ td.open { color: var(--warn); font-weight: 600; white-space: nowrap; }
       <figure><span class="tag after">After</span><img src="img/after-erasing-arm-unity.jpg" alt="Erasing in Maple after"><figcaption>The forearm on the desk and the pencil in hand.</figcaption></figure>
     </div>
     <p class="muted">The other seated poses (calm, reading, thinking hard, the peek, the paper query) were checked for the same fault on every body. None of them lifts the elbow over the desk: their hands rest on the thighs or are raised to the head, so they are unchanged.</p>
+  </section>
+
+  <section id="new-actions">
+    <h2>13. New student actions (build 4 playtest)</h2>
+    <p class="muted">The build 4 manual test added four things students do (PR #55). Each now has its own animation and has been checked in the game: a pen dropped and picked up, finishing early and handing the paper in, arguing back when warned or removed, and the turn back to the paper after a glance at a neighbour. They are on the <code>new-behaviour-poses</code> branch, which is not merged yet. Frames come from the player's camera with the HUD, and from close-ups. The room is Maple (children) unless noted. Each child, teen and adult body has its own baked clips, and left-handers use the mirrored ones.</p>
+
+    <h3>Dropped pen</h3>
+    <p class="muted">The pen slips and falls beside the chair on the writing side. The student looks down, bends sideways to it, comes back up looking at the pen in their hand, and goes back to writing. The pencil is seen falling, lying on the floor, and then in the fist. Observe reports it as "picking up a pen" for everyone, guilty or not, so it is never grounds for a warning.</p>
+    <div class="pair">
+      <figure><img src="img/nb-droppen-boy.jpg" alt="Eight frames: a boy drops his pencil, bends to the floor, picks it up and writes again"><figcaption>Boy, right-handed. The bag is on the far side here.</figcaption></figure>
+      <figure><img src="img/nb-droppen-girl.jpg" alt="The same arc for a girl whose bag stands beside the chair on her writing side"><figcaption>Girl, right-handed, with her bag on the writing side. The hand comes down just in front of the bag (see Still open).</figcaption></figure>
+      <figure><img src="img/nb-droppen-lefty.jpg" alt="The same arc mirrored for a left-handed student"><figcaption>A left-hander: the mirrored clip, and the pencil goes to the left side and comes back into the left hand.</figcaption></figure>
+      <figure><img src="vid/nb-droppen-boy.gif" alt="Animated: the boy's dropped pen, picked up"><figcaption>The boy's arc at capture speed (0.2 s a frame).</figcaption></figure>
+    </div>
+
+    <h3>Finishing early</h3>
+    <p class="muted">A student who finishes early squares the paper, puts the pencil in a pocket, lifts the bag and stands. They walk the paper to the supervisor's desk, hold it out, put it down on the desk top, and leave by the door with the bag. Nobody slumps and nothing reacts, because finishing early is not a verdict. "Rachel Wright handed in early." is shown as they turn away from the desk, with the paper already on it.</p>
+    <div class="pair">
+      <figure><img src="img/nb-leave-maple.jpg" alt="Ten frames from a camera following a girl from her seat to the supervisor's desk and out"><figcaption>Maple, from a camera that follows her. Blank frames in the clip are this camera passing through a wall, not the game.</figcaption></figure>
+      <figure><img src="img/nb-leave-maple-desk.jpg" alt="Four frames at the supervisor's desk: arriving, holding the paper out, putting it down, leaving"><figcaption>At the desk. She comes through the gap between the supervisor's desk and the front student's desk, touching neither.</figcaption></figure>
+      <figure><img src="img/nb-leave-paper.jpg" alt="The handed-in paper lying on the supervisor's desk top"><figcaption>The paper stays on the desk top after she has gone.</figcaption></figure>
+      <figure><img src="vid/nb-leave-maple.gif" alt="Animated: finishing early in Maple"><figcaption>The Maple walk-out at capture speed.</figcaption></figure>
+      <figure><img src="img/nb-leave-eastgate.jpg" alt="Eight gameplay frames in Eastgate's tables of two: up, behind row 1, down the left aisle, paper on the desk, the toast, out of the door"><figcaption>Eastgate (tables of two), from the player's camera. She gets up from the right-hand seat, walks behind the row-1 chairs to the left aisle, goes to the desk, and leaves by the door. The toast comes once the paper is down.</figcaption></figure>
+      <figure><img src="vid/nb-leave-eastgate.gif" alt="Animated: finishing early in Eastgate, gameplay camera"><figcaption>The Eastgate walk at capture speed.</figcaption></figure>
+    </div>
+
+    <h3>Arguing back</h3>
+    <p class="muted">A warned or removed student sometimes argues back. The chance comes from Courage and from whether you had grounds, never from guilt. They half-stand with one hand on the desk and the other held out open, and say one polite line. The line appears in a speech bubble over their head: the room's own pill, in the theme's colours. After a removal, the protest comes first, then they stand, take the bag, and walk out. Adults and teens rise about 12 cm off the seat. Children's feet do not reach the floor, so they lean in with the face up and the open hand by the face instead.</p>
+    <div class="pair">
+      <figure><img src="img/nb-argue-warn.jpg" alt="Five frames of a child protesting a warning: rising, hand up, sitting back down"><figcaption>A child protesting a warning, filmed from in front of the desk (the supervisor stands on the other side).</figcaption></figure>
+      <figure><img src="img/nb-argue-bubbles-warn.jpg" alt="Gameplay view with the bubble 'This is unfair!' over the speaker"><figcaption>"This is unfair!" sits over the speaker's own head and does not cover the "Warned" toast.</figcaption></figure>
+      <figure><img src="img/nb-argue-bubbles-remove.jpg" alt="Gameplay view with the bubble 'I'm going to complain about this.' kept whole at the screen edge"><figcaption>A long line from a student near the edge slides back onto the screen whole.</figcaption></figure>
+      <figure><img src="vid/nb-argue-warn.gif" alt="Animated: warning, protest and bubble from the player's camera"><figcaption>The warning, the protest and the bubble, from the player's camera.</figcaption></figure>
+      <figure><img src="img/nb-argue-remove.jpg" alt="Eight frames: protest at the desk, then standing, taking the bag and walking out between the desks"><figcaption>A removal argued with: the protest at the desk, then the usual walk-out with the bag, between the desks and not through them.</figcaption></figure>
+      <figure><img src="vid/nb-argue-remove.gif" alt="Animated: removal with protest"><figcaption>The removal at capture speed.</figcaption></figure>
+    </div>
+
+    <h3>Back to the paper</h3>
+    <p class="muted">An honest glance at a neighbour (look_at_student) now ends with a readable turn back to the paper: the head comes back, the pencil goes down, and the student writes. Copying ends the same way, so the ending says nothing about which one it was.</p>
+    <div class="pair">
+      <figure><img src="img/nb-ending-look.jpg" alt="Five frames: an honest glance ending in writing"><figcaption>An honest glance, ending.</figcaption></figure>
+      <figure><img src="img/nb-ending-copy.jpg" alt="Five frames: copying ending in writing, the same as the honest glance"><figcaption>Copying, ending. It is the same turn back and the same return to writing.</figcaption></figure>
+    </div>
+
+    <h3>Long holds</h3>
+    <p class="muted">6 s into a long hold, everything is still in place: nothing drifts, pops or floats.</p>
+    <div class="pair">
+      <figure><img src="img/nb-holds.jpg" alt="Three close-ups: a phone held up, a phone in the lap, a sheet held low"><figcaption>A phone held up (boy), a phone in the lap after reaching under the desk (girl), and a sheet held low by a left-hander.</figcaption></figure>
+    </div>
+
+    <h3>Fixed from these captures</h3>
+    <ul class="changes">
+      <li>The children's protest read as sitting up to write. It now leans in, keeps the face up, and holds the open hand by the face (the child clips were re-baked).</li>
+      <li>A gesture that is still moving on its last frame could never finish, so the student stayed in it. The stronger child protest showed this. It now ends on the last frame.</li>
+      <li>The speech bubble sat 1.55 m over the seat, which from the player's camera put it over the desk a row behind. It now sits just over the speaker's head and stays whole on screen.</li>
+      <li>"Handed in early" used to appear about 5 s before the student reached the desk in Eastgate. It now waits until the paper is down.</li>
+    </ul>
+
+    <h3>Tests</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Suite</th><th>Result</th><th>Notes</th></tr></thead>
+      <tbody><tr><td>EditMode, full</td><td class="ok">5,099 passed · 0 failed</td><td>363 skipped: opt-in probes and captures, and per-body fixture variants. The new-behaviour tests (poses, rig, walks, Observe) are all in it.</td></tr>
+        <tr><td>PlayMode, full</td><td class="ok">128 passed · 1 flaky</td><td>233 skipped (opt-in captures). One payday-card test timed out in the full run and passes on its own (4 of 4). It touches nothing on this branch.</td></tr>
+        <tr><td>Captures</td><td class="ok">7 passed · reviewed by eye</td><td>NewBehaviourCaptures (opt-in): 2,033 frames from four cameras in Maple and Eastgate, with a boy, a girl and a left-hander. Reviewed as contact sheets: every frame of the close-ups at the seat, and every third frame of the walks.</td></tr></tbody>
+    </table></div>
+
+    <h3>Still open</h3>
+    <ul class="changes">
+      <li>When the bag is on the writing side (about half the seats), the hand comes down to the pen just in front of the bag. The pencil is seen on the floor before and in the hand after, but that one frame alone could look like a bag reach.</li>
+      <li>The rigs cannot get a hand right down to the floor from the chair, so the pencil rises the last 15–20 cm into the closing fist over 0.15 s. It is quick, but visible in a close-up.</li>
+      <li>Not captured: reloading a save after somebody left early (whether their desk paper comes back), and Reduce motion (which may show the student standing at the seat for a moment before the walk).</li>
+      <li>The desk-top height and where the handed-in papers land were set by hand. They look right in Maple and Eastgate, and other rooms are covered by tests only.</li>
+    </ul>
   </section>
 
   <section>
