@@ -120,7 +120,8 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
     <h1>UI QA Playthrough</h1>
     <p class="lede">A first-time player's run through the overhauled UI on a Galaxy A15 found 33 places where a new player gets confused,
       misses a fact they need, or sees something broken or plain. All 33 have been worked on. Each finding below shows what was seen,
-      why it mattered, and how the game behaves now, with a screenshot from before and, where it shows on screen, one from after.</p>
+      why it mattered, and how the game behaves now, with a screenshot from before and, where it shows on screen, one from after.
+      The owner's playtest of build 4 added 12 more items on the same screens, all fixed; they are listed first.</p>
   </header>
 
   <section class="summary">
@@ -132,6 +133,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
   <li><b>Clearer screens:</b> the pause leads with Resume, the first exams open with the rules, room lessons appear just before the room, tools are named in the dock, “Time's up” is a banner, and the result card shows the room you were just in.</li>
   <li><b>Fairness kept:</b> nothing at the door or in the room hints at guilt or correctness. The audit card explains the fault after the decision, which is allowed.</li>
 </ul>
+<p><b>Playtest of build 4: 12 more items, all fixed.</b> The Career screen now charts your own exams; Observe never contradicts the card; every exam opens with the brief, without “Nothing else”; the door says which photo differences count and opens in the first two lessons too; an empty room pays half; no confirmation toasts and no coins flying in after the door; and a review that closes quietly says so on the hub. See <a href="#build4">Playtest fixes (build 4)</a>.</p>
 <p>Checked on a Galaxy A15 with a development build of the fixes merged with current main (new walking paths included). Tests (after the follow-ups): EditMode 2546 run, 0 failed; PlayMode 136 run, 0 failed. Cards that a short run cannot reach on demand (car trouble you cannot afford, an audit, probation, the bell) are rendered by an in-editor capture test through the real game flow. The player's own save was backed up first and restored afterwards with matching checksums. No save data is in this report.</p>
 
   </section>
@@ -140,6 +142,111 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
     <div class="stats"><div class="stat"><b>30</b><span class="status st-fixed">fixed</span></div><div class="stat"><b>3</b><span class="status st-partly">partly fixed</span></div><div class="stat"><b>0</b><span class="status st-open">open</span></div><div class="stat"><b>7</b><span class="sev sev-high">high</span></div><div class="stat"><b>15</b><span class="sev sev-medium">medium</span></div><div class="stat"><b>8</b><span class="sev sev-low">low</span></div><div class="stat"><b>3</b><span class="sev sev-polish">polish</span></div></div>
   </section>
 
+
+  <section id="build4">
+    <h2>Playtest fixes (build 4)</h2>
+    <p class="muted">The owner’s manual playtest of build 4 found these items on screens this report covers. All are fixed. Every screen below was rendered in Unity through the real game flow in English, Turkish, Russian and Japanese, Dark and Light, Normal and Large text, at 1080 × 2340 and 720 × 1560 (768 frames); a selection is shown. No visible text overflows in any frame. The people in the captures carry English names in every language because the room was seated before the language was switched; that is a capture shortcut, not the game.</p>
+    <p class="muted"><b>Found while checking in Unity, and fixed:</b> opening the door in the first frames of a new career (now that lesson one has a door) crashed Unity while the room was still seating its students or unloading the ones it no longer needed; the door’s card now waits for the room to settle, a moment at most. The Russian and Brazilian Portuguese “Nobody left to supervise” wrapped to three lines, and the hub’s notice covered the status bar (both under their items below).</p>
+    <p class="muted">Tests on the branch: EditMode 5316 run, 4973 passed, 0 failed, 343 skipped (opt-in probes and asset checks). PlayMode 388 run, 130 passed, 0 failed, 258 skipped (opt-in captures and probes).</p>
+    <div class="list">
+    <article class="finding" data-sev="high" data-st="fixed">
+      <div class="fhead"><span class="sev sev-high">high</span><span class="num">B4-6, 7, 8</span><h3>Career screen: your own exams</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> “Respected” was shown twice, a bare “7” sat under the bars with no label, and the list of other schools said nothing about how the player was doing.</p>
+          <p class="now"><b>Now.</b> The reputation word appears once. The margin reads “Reputation to spare before demotion: 8”, and only at a school that can demote (the first school can’t, so the line is absent there). The school list is replaced by <b>Your exams</b>: a small line chart (<code>Ui.LineChart</code>, built from theme tokens) of reputation after each exam, one dot per exam in its result’s colour (well handled, some issues, badly handled), a dashed promotion line and, where there is one, a dashed demotion line, each named with its number in the legend. A new career shows “Your exams will show here after your first one.” instead of an empty chart. Checked with 0, 1, 23 and 24 exams.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b02-career-0-en-dark-normal.jpg"><img src="img/build4/b02-career-0-en-dark-normal.jpg" alt="new career" loading="lazy"></a><figcaption>new career</figcaption></figure><figure><a href="img/build4/b08-career-1-en-dark-normal.jpg"><img src="img/build4/b08-career-1-en-dark-normal.jpg" alt="1 exam" loading="lazy"></a><figcaption>1 exam</figcaption></figure><figure><a href="img/build4/b09-career-23-en-dark-normal.jpg"><img src="img/build4/b09-career-23-en-dark-normal.jpg" alt="23 exams" loading="lazy"></a><figcaption>23 exams</figcaption></figure><figure><a href="img/build4/b09-career-23-en-light-large.jpg"><img src="img/build4/b09-career-23-en-light-large.jpg" alt="Light, Large" loading="lazy"></a><figcaption>Light, Large</figcaption></figure><figure><a href="img/build4/d01-career-riverside-en-dark-normal.jpg"><img src="img/build4/d01-career-riverside-en-dark-normal.jpg" alt="Riverside: both lines" loading="lazy"></a><figcaption>Riverside: both lines</figcaption></figure><figure><a href="img/build4/d01-career-riverside-tr-light-large.jpg"><img src="img/build4/d01-career-riverside-tr-light-large.jpg" alt="tr, Light, Large" loading="lazy"></a><figcaption>tr, Light, Large</figcaption></figure><figure><a href="img/build4/d01-career-riverside-ru-dark-large.jpg"><img src="img/build4/d01-career-riverside-ru-dark-large.jpg" alt="ru, Large" loading="lazy"></a><figcaption>ru, Large</figcaption></figure><figure><a href="img/build4/d01-career-riverside-ja-light-normal.jpg"><img src="img/build4/d01-career-riverside-ja-light-normal.jpg" alt="ja, Light" loading="lazy"></a><figcaption>ja, Light</figcaption></figure><figure><a href="img/build4/b09-career-23-ja-dark-normal.jpg"><img src="img/build4/b09-career-23-ja-dark-normal.jpg" alt="ja" loading="lazy"></a><figcaption>ja</figcaption></figure><figure><a href="img/build4/b09-career-23-ru-light-large.jpg"><img src="img/build4/b09-career-23-ru-light-large.jpg" alt="ru, Light, Large" loading="lazy"></a><figcaption>ru, Light, Large</figcaption></figure><figure><a href="img/build4/b09-career-23-en-dark-large-720.jpg"><img src="img/build4/b09-career-23-en-dark-large-720.jpg" alt="720 × 1560, Large" loading="lazy"></a><figcaption>720 × 1560, Large</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="medium" data-st="fixed">
+      <div class="fhead"><span class="sev sev-medium">medium</span><span class="num">B4-9</span><h3>Observe never contradicts the card</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> After a phone was seen, the card said “You saw an item” while Observe said “Nothing stands out right now”.</p>
+          <p class="now"><b>Now.</b> A quiet look is said against what the card already holds: “Nothing new now; you can still act on what you saw.”, “Nothing new now; you saw it a while ago, so acting now is late.”, or after the phone was taken, “Nothing new now; you already have their phone.” With nothing on record it says “Nothing unusual right now; look again later.” Only the player’s own record is read, never the truth.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/c01-observe-phone-seen-en-dark-normal.jpg"><img src="img/build4/c01-observe-phone-seen-en-dark-normal.jpg" alt="phone seen" loading="lazy"></a><figcaption>phone seen</figcaption></figure><figure><a href="img/build4/c02-observe-phone-taken-en-dark-normal.jpg"><img src="img/build4/c02-observe-phone-taken-en-dark-normal.jpg" alt="phone taken" loading="lazy"></a><figcaption>phone taken</figcaption></figure><figure><a href="img/build4/c01-observe-phone-seen-tr-light-large.jpg"><img src="img/build4/c01-observe-phone-seen-tr-light-large.jpg" alt="tr, Light, Large" loading="lazy"></a><figcaption>tr, Light, Large</figcaption></figure><figure><a href="img/build4/c02-observe-phone-taken-ja-dark-large.jpg"><img src="img/build4/c02-observe-phone-taken-ja-dark-large.jpg" alt="ja, Large" loading="lazy"></a><figcaption>ja, Large</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="low" data-st="fixed">
+      <div class="fhead"><span class="sev sev-low">low</span><span class="num">B4-10</span><h3>“Nobody left to supervise” wraps beside its bell</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> The banner kept its words on one line, so they ran under the bell icon.</p>
+          <p class="now"><b>Now.</b> The words take the width beside the bell and wrap; the band grows to hold them. “Time’s up” is still one line. In Unity the Russian and Brazilian Portuguese wording still wrapped to three lines, so both were shortened (“Больше некого наблюдать”, “Ninguém mais para fiscalizar”); every language now fits in two lines at Normal and Large.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b06-room-empty-banner-en-dark-normal.jpg"><img src="img/build4/b06-room-empty-banner-en-dark-normal.jpg" alt="en" loading="lazy"></a><figcaption>en</figcaption></figure><figure><a href="img/build4/b06-room-empty-banner-ru-dark-large.jpg"><img src="img/build4/b06-room-empty-banner-ru-dark-large.jpg" alt="ru, Large" loading="lazy"></a><figcaption>ru, Large</figcaption></figure><figure><a href="img/build4/b06-room-empty-banner-tr-light-large.jpg"><img src="img/build4/b06-room-empty-banner-tr-light-large.jpg" alt="tr, Light, Large" loading="lazy"></a><figcaption>tr, Light, Large</figcaption></figure><figure><a href="img/build4/b06-room-empty-banner-ja-light-normal.jpg"><img src="img/build4/b06-room-empty-banner-ja-light-normal.jpg" alt="ja, Light" loading="lazy"></a><figcaption>ja, Light</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="low" data-st="fixed">
+      <div class="fhead"><span class="sev sev-low">low</span><span class="num">B4-11</span><h3>No toast for reading a card</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p class="now"><b>Now.</b> Acknowledging a complaint, an audit or a final warning only closes the card; the “Noted.” and “You understand.” lines are gone. Answers that do something keep their line, and money an acknowledgement moves (a bonus) still shows as its amount. Checked by tests, not by a picture.</p>
+        </div>
+        
+      </div>
+    </article>
+    <article class="finding" data-sev="medium" data-st="fixed">
+      <div class="fhead"><span class="sev sev-medium">medium</span><span class="num">B4-12</span><h3>The brief before every exam, without “Nothing else”</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> The door’s brief came before some exams and not others, and players read the “Nothing else” chip as one more thing to look for.</p>
+          <p class="now"><b>Now.</b> Every exam opens with the brief (its rules and “Open the doors”). The allowed items are still each a ✓ chip, and an exam that allows nothing still says “No materials”. The Handbook keeps “Nothing else”.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b04-brief-en-dark-normal.jpg"><img src="img/build4/b04-brief-en-dark-normal.jpg" alt="brief" loading="lazy"></a><figcaption>brief</figcaption></figure><figure><a href="img/build4/b04-brief-ru-light-large.jpg"><img src="img/build4/b04-brief-ru-light-large.jpg" alt="ru, Light, Large" loading="lazy"></a><figcaption>ru, Light, Large</figcaption></figure><figure><a href="img/build4/b04-brief-ja-dark-normal.jpg"><img src="img/build4/b04-brief-ja-dark-normal.jpg" alt="ja" loading="lazy"></a><figcaption>ja</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="medium" data-st="fixed">
+      <div class="fhead"><span class="sev sev-medium">medium</span><span class="num">B4-13</span><h3>The door says which photo differences count</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> With a photo that differed only in hair, players did not know whether to admit.</p>
+          <p class="now"><b>Now.</b> When the photo and the person differ in something that can change, the card says “Hair, beards and glasses can change; skin and eye colour can’t.” It is decided from the two faces alone, so it shows for an older genuine photo and for a restyled impostor alike: it points at what to check, never at the answer.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b05-door-hint-en-dark-normal.jpg"><img src="img/build4/b05-door-hint-en-dark-normal.jpg" alt="en" loading="lazy"></a><figcaption>en</figcaption></figure><figure><a href="img/build4/b05-door-hint-tr-dark-large.jpg"><img src="img/build4/b05-door-hint-tr-dark-large.jpg" alt="tr, Large" loading="lazy"></a><figcaption>tr, Large</figcaption></figure><figure><a href="img/build4/b05-door-hint-ru-light-normal.jpg"><img src="img/build4/b05-door-hint-ru-light-normal.jpg" alt="ru, Light" loading="lazy"></a><figcaption>ru, Light</figcaption></figure><figure><a href="img/build4/b05-door-hint-ja-light-large.jpg"><img src="img/build4/b05-door-hint-ja-light-large.jpg" alt="ja, Light, Large" loading="lazy"></a><figcaption>ja, Light, Large</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="low" data-st="fixed">
+      <div class="fhead"><span class="sev sev-low">low</span><span class="num">B4-14</span><h3>No coins fly in after the door</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p class="now"><b>Now.</b> The status bar stays hidden for the whole door, from its first card to the bell, and in the frame between the brief and a room with no door. Money from that morning (a cover shift, a bribe) is on the result card’s receipt with the rest of the exam’s. Checked by tests, not by a picture.</p>
+        </div>
+        
+      </div>
+    </article>
+    <article class="finding" data-sev="medium" data-st="fixed">
+      <div class="fhead"><span class="sev sev-medium">medium</span><span class="num">B4-A</span><h3>An empty room pays half</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p class="now"><b>Now.</b> If nobody is admitted, the room ends at once with “Nobody left to supervise”, and the result card pays half the salary, rounded down, on a line that says why: “No exam held: half pay”. The result chip says “Empty room” and reputation does not move.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b07-result-empty-en-dark-normal.jpg"><img src="img/build4/b07-result-empty-en-dark-normal.jpg" alt="en" loading="lazy"></a><figcaption>en</figcaption></figure><figure><a href="img/build4/b07-result-empty-ru-dark-large.jpg"><img src="img/build4/b07-result-empty-ru-dark-large.jpg" alt="ru, Large" loading="lazy"></a><figcaption>ru, Large</figcaption></figure><figure><a href="img/build4/b07-result-empty-tr-light-normal.jpg"><img src="img/build4/b07-result-empty-tr-light-normal.jpg" alt="tr, Light" loading="lazy"></a><figcaption>tr, Light</figcaption></figure><figure><a href="img/build4/b07-result-empty-ja-light-large.jpg"><img src="img/build4/b07-result-empty-ja-light-large.jpg" alt="ja, Light, Large" loading="lazy"></a><figcaption>ja, Light, Large</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="medium" data-st="fixed">
+      <div class="fhead"><span class="sev sev-medium">medium</span><span class="num">B4-B</span><h3>The first two lessons have the door</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p class="now"><b>Now.</b> Exams 1 and 2 of a new career open the door too, and every paper there is genuine, so the first doors teach the motion. The door’s two lessons appear on the first two people: “Check their ID against the person beside it and this exam.”, then “Admit them or turn them away. Nobody will tell you which was right.” Irregular papers start with lesson three, as before.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/a04-new-card-en-dark-normal.jpg"><img src="img/build4/a04-new-card-en-dark-normal.jpg" alt="exam 1: brief" loading="lazy"></a><figcaption>exam 1: brief</figcaption></figure><figure><a href="img/build4/a05-new-door-1-en-dark-normal.jpg"><img src="img/build4/a05-new-door-1-en-dark-normal.jpg" alt="first door: lesson 1" loading="lazy"></a><figcaption>first door: lesson 1</figcaption></figure><figure><a href="img/build4/a06-new-door-2-en-dark-normal.jpg"><img src="img/build4/a06-new-door-2-en-dark-normal.jpg" alt="second person: lesson 2" loading="lazy"></a><figcaption>second person: lesson 2</figcaption></figure><figure><a href="img/build4/a04-new-card-ru-dark-large.jpg"><img src="img/build4/a04-new-card-ru-dark-large.jpg" alt="ru, Large" loading="lazy"></a><figcaption>ru, Large</figcaption></figure><figure><a href="img/build4/a05-new-door-1-ja-light-large.jpg"><img src="img/build4/a05-new-door-1-ja-light-large.jpg" alt="ja, Light, Large" loading="lazy"></a><figcaption>ja, Light, Large</figcaption></figure></div>
+      </div>
+    </article>
+    <article class="finding" data-sev="low" data-st="fixed">
+      <div class="fhead"><span class="sev sev-low">low</span><span class="num">B4-C</span><h3>“Review closed” on the hub</h3><span class="status st-fixed">Fixed</span></div>
+      <div class="fbody">
+        <div class="ftext">
+          <p><b>What was seen.</b> A review that found nothing and closed after the result card had been read ended with no word at all.</p>
+          <p class="now"><b>Now.</b> At the next calm moment the hub says “Review closed, no action taken: the removal of …” (or the count, for several). In Unity this notice sat over the status bar, hiding the balance with the gear’s corner showing behind it; a notice now starts under the bar whenever the bar is up. In the room, at the door and on cards nothing changed.</p>
+        </div>
+        <div class="pics"><figure><a href="img/build4/b01-hub-review-closed-en-dark-normal.jpg"><img src="img/build4/b01-hub-review-closed-en-dark-normal.jpg" alt="hub" loading="lazy"></a><figcaption>hub</figcaption></figure><figure><a href="img/build4/b01-hub-review-closed-en-light-large.jpg"><img src="img/build4/b01-hub-review-closed-en-light-large.jpg" alt="Light, Large" loading="lazy"></a><figcaption>Light, Large</figcaption></figure><figure><a href="img/build4/b02-career-0-ru-dark-large.jpg"><img src="img/build4/b02-career-0-ru-dark-large.jpg" alt="ru, over Career" loading="lazy"></a><figcaption>ru, over Career</figcaption></figure><figure><a href="img/build4/b01-hub-review-closed-ja-light-normal.jpg"><img src="img/build4/b01-hub-review-closed-ja-light-normal.jpg" alt="ja, Light" loading="lazy"></a><figcaption>ja, Light</figcaption></figure></div>
+      </div>
+    </article>
+    </div>
+  </section>
 
   <section id="follow-ups">
     <h2>Follow-ups</h2>
