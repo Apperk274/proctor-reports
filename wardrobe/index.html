@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wardrobe</title>
-<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch wardrobe-talk-fixes (51bb345d): man and woman per item, every top in the heavy build, the woman's tops in the Talk gesture, hair, flag outfits, the Style Pack, supporter items, preset outfits, and what is not yet captured.">
+<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch playtest-followup (d6095898): man and woman per item, every top in the heavy build, the woman's tops in the Talk gesture, hair, flag outfits, the Style Pack, supporter items, preset outfits, and what is not yet captured.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -169,22 +169,23 @@ nav.toc a { color: var(--accent); }
 <div class="wrap">
 <header>
   <a class="back" href="../">← All reports</a>
-  <span class="eyebrow">Branch wardrobe-talk-fixes · 51bb345d · rendered in Unity on 2 Dec 2026</span>
+  <span class="eyebrow">Branch playtest-followup · d6095898 · rendered in Unity on 2 Dec 2026</span>
   <h1>Wardrobe</h1>
-  <p class="lede">Every wardrobe item as it looks in the game on the <code>wardrobe-talk-fixes</code> branch: main plus the fixes from the play-test of build 4, the art fixes after their review, and the Talk-gesture patch (<code>fix_talk.py</code>). Each item is shown on the man and the woman, with its in-game English name, its price and its unlock.</p>
+  <p class="lede">Every wardrobe item as it looks in the game on the <code>playtest-followup</code> branch: main plus the fixes from the play-test of build 4, the art fixes after their review, the Talk-gesture patch (<code>fix_talk.py</code>), and the proctor skinned with four bones a vertex on the phone. Each item is shown on the man and the woman, with its in-game English name, its price and its unlock.</p>
   <p class="muted">The figure frames are from today's captures, with the current faces and art. Older frames are gone from this page. A frame that was blank or out of date was left out, and items without a current frame are listed under <a href="#missing">Not yet captured</a>. The packs' contents, pipeline and checks have their own report: <a href="../wardrobe-packs/">Wardrobe Packs</a>.</p>
+  <p class="muted">The Talk-gesture frames, the heavy-build frames and the close-ups under Fixed after review use the phone's own setting (the Mobile quality level, four bones a vertex). The single-item frames from Tops down to Preset outfits were taken before the proctor moved to four bones; standing, a top then sat up to 1–4 cm from where it sits now.</p>
   <nav class="toc"><a href="#today">What changed today</a><a href="#fixed">Fixed after review</a><a href="#talk">Talk gesture</a><a href="#playtest4">Wardrobe and Shop</a><a href="#tops">Tops</a><a href="#heavy">Heavy build</a><a href="#trousers">Trousers</a><a href="#shoes">Shoes</a><a href="#hats">Hats</a><a href="#glasses">Glasses</a><a href="#neck">Neck</a><a href="#wrist">Wrist</a><a href="#badges">Badges and crests</a><a href="#hair">Hair</a><a href="#packs">Country packs</a><a href="#style">Style Pack</a><a href="#supporter">Supporter</a><a href="#outfits">Preset outfits</a><a href="#missing">Not yet captured</a><a href="#looks-wrong">What looks off</a></nav>
 </header>
 <section id="today">
   <div class="section-head"><span class="eyebrow">Summary</span><h2>What changed today</h2>
-  <p class="muted">The <code>wardrobe-talk-fixes</code> branch is main plus five fixes from the play-test of build 4, the art fixes from the review of those frames, and a patch for the woman's tops in the Talk gesture. Each one is shown further down.</p></div>
+  <p class="muted">The <code>playtest-followup</code> branch is main plus five fixes from the play-test of build 4, the art fixes from the review of those frames, a patch for the woman's tops in the Talk gesture, and four-bone skinning for the proctor. Each one is shown further down.</p></div>
   <ul class="next">
     <li><b>Every tee has the Issued Shirt's shape.</b> The White, Mustard and Brick T-Shirts and all eight flag tees use the Issued Shirt's own mesh, so they match it in every pose and build (<a href="#tees">see the tees</a>).</li>
     <li><b>The country packs are flag-coloured.</b> Every colour in an outfit comes from that country's flag, and no two packs dress alike. The US and French tops are now white, with the flag printed on them (<a href="#packs">see the packs</a>).</li>
     <li><b>The watch sits at the wrist.</b> The Wristwatch and the Gold Watch follow the left wrist in Standing, Talk and Warn (<a href="#wrist">see the wrist</a>).</li>
     <li><b>One tap wears an item.</b> Tapping an owned item wears it, and tapping it again takes it off. Tapping an item you don't own lets you try it on, with a Buy button (<a href="#playtest4">see the flow</a>).</li>
     <li><b>No white patches, and heavy arms that taper.</b> The Polo's buttons, the Hoodie's drawstrings and pocket, and the woman's tie no longer show white patches. In the heavy build, the arm is fullest on the upper arm and tapers through the elbow (<a href="#fixed">see the fixes</a>).</li>
-    <li><b>The Blazer's tie stays under the jacket.</b> On the woman, the tie no longer breaks through the jacket below the V, standing or in Talk. The other Talk fixes do not show yet on the phone (<a href="#talk">see the Talk gesture</a>).</li>
+    <li><b>The phone skins the proctor like the art checks.</b> The proctor now uses four bones a vertex on the phone, the same as the art pipeline measures. The white sliver on the woman's tie in Talk is gone, and the Blazer's tie stays under the jacket. Her Polo's side and the Cardigan and Tweed openings still go wrong in Talk (<a href="#talk">see the Talk gesture</a>).</li>
     <li><b>Pack items stay out of the Wardrobe until you own them.</b> Before you buy a pack, its items appear only in the Shop's Packs tab. Once you own it, they appear in their own sections, marked Owned.</li>
   </ul>
   <div class="cards">
@@ -195,13 +196,15 @@ nav.toc a { color: var(--accent); }
     <div class="card"><span class="big">6</span><p>preset outfits, front and back, on both bodies.</p></div>
   </div>
 </section>
-<section id="fixed"><div class="section-head"><span class="eyebrow">Fixed after review</span><h2>White patches, heavy arms and the Blazer's tie</h2>
-<p class="muted">Five things from the review of the play-test frames, fixed in the art (<code>fix_details.py</code>, <code>fix_heavy_arms.py</code>, <code>proctor_lib.ARM_TAPER</code>, <code>fix_talk.py</code>). The before/after strips are Blender renders in the Wardrobe preview's light, before the fix (top row) and after it (bottom row). The frames beside them are from Unity at 51bb345d.</p></div>
+<section id="fixed"><div class="section-head"><span class="eyebrow">Fixed after review</span><h2>White patches, heavy arms, the ties and four bones</h2>
+<p class="muted">Seven things from the review of the play-test frames: five fixed in the art (<code>fix_details.py</code>, <code>fix_heavy_arms.py</code>, <code>proctor_lib.ARM_TAPER</code>, <code>fix_talk.py</code>), and two by skinning the proctor with four bones on the phone (<code>SupervisorFigure.Skinning</code> and the Mobile quality level). The before/after strips are Blender renders in the Wardrobe preview's light, before the fix (top row) and after it (bottom row). The frames beside them are from Unity at d6095898, on the phone's setting.</p></div>
 <ul class="next">
 <li><b>Polo buttons.</b> The buttons had been stretched and half sunk into the placket, so they showed as jagged white fragments, worst on the woman. Every button is now a small round disc on the placket, the same in every build.</li>
 <li><b>Hoodie.</b> The thin side walls of the drawstrings and the pocket's top edge caught the light and read as white lines. They now shade like the fabric in front of them.</li>
 <li><b>The woman's tie.</b> The white shirt came through the lower half of the tie. The tie now bends with the shirt and sits in front of it, in every build.</li>
 <li><b>The woman's Blazer tie.</b> Red shards of the tie came through the jacket below the V. The tie now goes behind the jacket there, so below the V only a thin white tip of the shirt shows, standing and in Talk (<a href="#talk-blazer">frames</a>).</li>
+<li><b>Four bones on the phone.</b> The Mobile quality level (Android, iPhone) skinned each vertex with its two strongest bones, while the tops are weighted to four and the art pipeline checks with four, so in Talk a top drifted 2–5 cm off the body under it. The proctor is now skinned with four bones on every platform; students stay at two. On the phone's setting the Talk frames now match the four-bone frames pixel for pixel.</li>
+<li><b>The woman's tie in Talk.</b> With two bones, the top of the blade folded and a white sliver of shirt showed at the fold, at every moment of Talk. With four bones the blade keeps its shape and no white shows (<a href="#talk">frames</a>).</li>
 <li><b>Heavy arms.</b> The heavy build's extra bulk now sits on the upper arm and tapers through the elbow and forearm, so there is no bulge at the elbow. This changes the bare arm and 23 tops.</li>
 </ul>
 <h3>Polo Shirt</h3>
@@ -298,66 +301,60 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/tees-side-woman-heavy.jpg" alt="Tees from the side, woman, heavy" loading="lazy"><figcaption><b>Woman, heavy build</b>side</figcaption></figure>
 </div></section>
 <section id="talk"><div class="section-head"><span class="eyebrow">Talk gesture</span><h2>The woman's tops in Talk</h2>
-<p class="muted"><code>fix_talk.py</code> patched five of the woman's tops for the Talk gesture. Each top is shot standing and at four moments of the Talk clip (0.45, 0.9, 1.35 and 1.8 s). The frames use the game's Mobile quality level, as on Android and iPhone, which skins every vertex with its <b>two</b> strongest bones. Frames marked <i>four bones</i> show the same moment skinned with four, as the art pipeline (<code>fix_talk.py</code>, <code>check_wardrobe.py</code>) measures it.</p></div>
-<div class="callout"><p><b>Why most of the Talk fixes do not show yet.</b> The tops are weighted to four bones a vertex, but the phone skins with two, and the art pipeline checks with four. With two bones, every top moves 2–5 cm away from its four-bone pose in Talk, and 1–4 cm even standing. The bodies move less than 4 mm, so a top shifts against the body under it. Only the Blazer's tie fix holds with two bones. The tie, the Polo and the jacket openings look as before on the phone. With four bones, the tie sliver is gone and the Blazer's V is cleaner, but the Polo and the jacket openings are unchanged.</p></div>
+<p class="muted"><code>fix_talk.py</code> patched five of the woman's tops for the Talk gesture. Each top is shot standing and at four moments of the Talk clip (0.45, 0.9, 1.35 and 1.8 s), on the game's Mobile quality level as on Android and iPhone. That level now skins the proctor with four bones a vertex, as the art pipeline (<code>fix_talk.py</code>, <code>check_wardrobe.py</code>) measures it: the capture log reads <code>quality Mobile, skinWeights FourBones</code>, and every frame matches the same frame forced to four bones pixel for pixel.</p></div>
+<div class="callout"><p><b>What the phone shows now.</b> The tie's white sliver is gone and the Blazer's V is clean. The Polo's right side and the Cardigan and Tweed openings still go wrong in Talk; four bones did not change them.</p></div>
 <h3>Shirt &amp; Tie: the upper tie</h3><div class="strip">
 <figure><img src="img/talk-top_shirt_tie-woman-average-tie-standing.jpg" alt="Average, standing clear" loading="lazy"><figcaption><b>Average, standing</b>clear</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk1.jpg" alt="Average, Talk 1 two bones" loading="lazy"><figcaption><b>Average, Talk 1</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk2.jpg" alt="Average, Talk 2 two bones" loading="lazy"><figcaption><b>Average, Talk 2</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk3.jpg" alt="Average, Talk 3 two bones" loading="lazy"><figcaption><b>Average, Talk 3</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk4.jpg" alt="Average, Talk 4 two bones" loading="lazy"><figcaption><b>Average, Talk 4</b>two bones</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk1.jpg" alt="Average, Talk 1 no white" loading="lazy"><figcaption><b>Average, Talk 1</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk2.jpg" alt="Average, Talk 2 no white" loading="lazy"><figcaption><b>Average, Talk 2</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk3.jpg" alt="Average, Talk 3 no white" loading="lazy"><figcaption><b>Average, Talk 3</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk4.jpg" alt="Average, Talk 4 no white" loading="lazy"><figcaption><b>Average, Talk 4</b>no white</figcaption></figure>
 <figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-standing.jpg" alt="Heavy, standing clear" loading="lazy"><figcaption><b>Heavy, standing</b>clear</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk1.jpg" alt="Heavy, Talk 1 two bones" loading="lazy"><figcaption><b>Heavy, Talk 1</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk2.jpg" alt="Heavy, Talk 2 two bones" loading="lazy"><figcaption><b>Heavy, Talk 2</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk3.jpg" alt="Heavy, Talk 3 two bones" loading="lazy"><figcaption><b>Heavy, Talk 3</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk4.jpg" alt="Heavy, Talk 4 two bones" loading="lazy"><figcaption><b>Heavy, Talk 4</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk2-4bones.jpg" alt="Heavy, Talk 2 four bones" loading="lazy"><figcaption><b>Heavy, Talk 2</b>four bones</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk3-4bones.jpg" alt="Heavy, Talk 3 four bones" loading="lazy"><figcaption><b>Heavy, Talk 3</b>four bones</figcaption></figure>
-</div><p class="small muted">With two bones, the top of the blade folds into a dark triangle and a white sliver of shirt shows at its lower edge, at every moment of Talk, in both builds. With four bones the tie keeps its knot and no white shows.</p>
+<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk1.jpg" alt="Heavy, Talk 1 no white" loading="lazy"><figcaption><b>Heavy, Talk 1</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk2.jpg" alt="Heavy, Talk 2 no white" loading="lazy"><figcaption><b>Heavy, Talk 2</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk3.jpg" alt="Heavy, Talk 3 no white" loading="lazy"><figcaption><b>Heavy, Talk 3</b>no white</figcaption></figure>
+<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk4.jpg" alt="Heavy, Talk 4 no white" loading="lazy"><figcaption><b>Heavy, Talk 4</b>no white</figcaption></figure>
+</div><p class="small muted">No white shows on the tie at any moment of Talk, in either build. Close up, two thin red points stick out sideways from the knot under the collar in Talk; they do not show at waist-up distance.</p>
 <h3>Polo: her right side</h3><div class="strip">
 <figure><img src="img/talk-top_polo-woman-average-mid-standing.jpg" alt="Average, standing front" loading="lazy"><figcaption><b>Average, standing</b>front</figcaption></figure>
+<figure><img src="img/talk-top_polo-woman-average-mid-talk1.jpg" alt="Average, Talk 1 front" loading="lazy"><figcaption><b>Average, Talk 1</b>front</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-average-mid-talk2.jpg" alt="Average, Talk 2 front" loading="lazy"><figcaption><b>Average, Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-average-side-standing.jpg" alt="Average, standing right side" loading="lazy"><figcaption><b>Average, standing</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-average-side-talk1.jpg" alt="Average, Talk 1 right side" loading="lazy"><figcaption><b>Average, Talk 1</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-average-side-talk3.jpg" alt="Average, Talk 3 right side" loading="lazy"><figcaption><b>Average, Talk 3</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-heavy-mid-standing.jpg" alt="Heavy, standing front" loading="lazy"><figcaption><b>Heavy, standing</b>front</figcaption></figure>
+<figure><img src="img/talk-top_polo-woman-heavy-mid-talk1.jpg" alt="Heavy, Talk 1 front" loading="lazy"><figcaption><b>Heavy, Talk 1</b>front</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-heavy-mid-talk2.jpg" alt="Heavy, Talk 2 front" loading="lazy"><figcaption><b>Heavy, Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-side-standing.jpg" alt="Heavy, standing right side" loading="lazy"><figcaption><b>Heavy, standing</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-heavy-side-talk1.jpg" alt="Heavy, Talk 1 right side" loading="lazy"><figcaption><b>Heavy, Talk 1</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_polo-woman-heavy-side-talk3.jpg" alt="Heavy, Talk 3 right side" loading="lazy"><figcaption><b>Heavy, Talk 3</b>right side</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-mid-talk2-4bones.jpg" alt="Heavy, Talk 2 four bones" loading="lazy"><figcaption><b>Heavy, Talk 2</b>four bones</figcaption></figure>
-</div><p class="small muted">From the side, her arm passes in front of the Polo. From the front, the Polo's side still covers her elbow in Talk, so a band of upper arm shows between the sleeve and the side, as before the patch, with two bones or four.</p>
+</div><p class="small muted">From the side, her arm passes in front of the Polo. From the front, at Talk 1 and 2 the Polo's right side is drawn over the inside of her upper arm and elbow, so a band of skin shows between the sleeve's hem and the side, in both builds. It is the same with four bones as it was with two.</p>
 <h3 id="talk-blazer">Blazer, heavy: the bottom of the V</h3><div class="strip">
 <figure><img src="img/talk-top_blazer-woman-heavy-v-standing.jpg" alt="Standing no red below the V" loading="lazy"><figcaption><b>Standing</b>no red below the V</figcaption></figure>
-<figure><img src="img/talk-top_blazer-woman-heavy-v-talk1.jpg" alt="Talk 1 two bones" loading="lazy"><figcaption><b>Talk 1</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_blazer-woman-heavy-v-talk2.jpg" alt="Talk 2 two bones" loading="lazy"><figcaption><b>Talk 2</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_blazer-woman-heavy-v-talk3.jpg" alt="Talk 3 two bones" loading="lazy"><figcaption><b>Talk 3</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_blazer-woman-heavy-v-talk4.jpg" alt="Talk 4 two bones" loading="lazy"><figcaption><b>Talk 4</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_blazer-woman-heavy-v-talk2-4bones.jpg" alt="Talk 2 four bones" loading="lazy"><figcaption><b>Talk 2</b>four bones</figcaption></figure>
+<figure><img src="img/talk-top_blazer-woman-heavy-v-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
+<figure><img src="img/talk-top_blazer-woman-heavy-v-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
+<figure><img src="img/talk-top_blazer-woman-heavy-v-talk3.jpg" alt="Talk 3 front" loading="lazy"><figcaption><b>Talk 3</b>front</figcaption></figure>
+<figure><img src="img/talk-top_blazer-woman-heavy-v-talk4.jpg" alt="Talk 4 front" loading="lazy"><figcaption><b>Talk 4</b>front</figcaption></figure>
 <figure><img src="img/talk-top_blazer-woman-heavy-v34-talk2.jpg" alt="Talk 2 from the right" loading="lazy"><figcaption><b>Talk 2</b>from the right</figcaption></figure>
 <figure><img src="img/talk-top_blazer-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
-</div><p class="small muted">No red shows below the V, standing or in Talk. Below the point of the V a thin white tip of the shirt shows. Late in the clip (Talk 4) the fronts part and the white tip runs a few centimetres towards the button. With two bones, the end of the tie narrows into the top of that slit. With four, it stops above the slit.</p>
+</div><p class="small muted">No red shows below the V, standing or in Talk. Below the point of the V a thin white tip of the shirt shows, and late in the clip (Talk 4) the fronts part so the white runs a few centimetres towards the button. At Talk 2 a pinpoint navy speck shows on the lower tie.</p>
 <h3>Cardigan, heavy: the opening</h3><div class="strip">
 <figure><img src="img/talk-top_cardigan-woman-heavy-open-standing.jpg" alt="Standing front" loading="lazy"><figcaption><b>Standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk1.jpg" alt="Talk 1 two bones" loading="lazy"><figcaption><b>Talk 1</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk2.jpg" alt="Talk 2 two bones" loading="lazy"><figcaption><b>Talk 2</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk3.jpg" alt="Talk 3 two bones" loading="lazy"><figcaption><b>Talk 3</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk4.jpg" alt="Talk 4 two bones" loading="lazy"><figcaption><b>Talk 4</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk2-4bones.jpg" alt="Talk 2 four bones" loading="lazy"><figcaption><b>Talk 2</b>four bones</figcaption></figure>
+<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
+<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
+<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk3.jpg" alt="Talk 3 front" loading="lazy"><figcaption><b>Talk 3</b>front</figcaption></figure>
+<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk4.jpg" alt="Talk 4 front" loading="lazy"><figcaption><b>Talk 4</b>front</figcaption></figure>
 <figure><img src="img/talk-top_cardigan-woman-heavy-open34l-talk3.jpg" alt="Talk 3 from the left" loading="lazy"><figcaption><b>Talk 3</b>from the left</figcaption></figure>
 <figure><img src="img/talk-top_cardigan-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
 </div>
 <h3>Tweed Jacket, heavy: the opening</h3><div class="strip">
 <figure><img src="img/talk-top_tweed-woman-heavy-open-standing.jpg" alt="Standing front" loading="lazy"><figcaption><b>Standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk1.jpg" alt="Talk 1 two bones" loading="lazy"><figcaption><b>Talk 1</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk2.jpg" alt="Talk 2 two bones" loading="lazy"><figcaption><b>Talk 2</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk3.jpg" alt="Talk 3 two bones" loading="lazy"><figcaption><b>Talk 3</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk4.jpg" alt="Talk 4 two bones" loading="lazy"><figcaption><b>Talk 4</b>two bones</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk2-4bones.jpg" alt="Talk 2 four bones" loading="lazy"><figcaption><b>Talk 2</b>four bones</figcaption></figure>
+<figure><img src="img/talk-top_tweed-woman-heavy-open-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
+<figure><img src="img/talk-top_tweed-woman-heavy-open-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
+<figure><img src="img/talk-top_tweed-woman-heavy-open-talk3.jpg" alt="Talk 3 front" loading="lazy"><figcaption><b>Talk 3</b>front</figcaption></figure>
+<figure><img src="img/talk-top_tweed-woman-heavy-open-talk4.jpg" alt="Talk 4 front" loading="lazy"><figcaption><b>Talk 4</b>front</figcaption></figure>
 <figure><img src="img/talk-top_tweed-woman-heavy-open34l-talk3.jpg" alt="Talk 3 from the left" loading="lazy"><figcaption><b>Talk 3</b>from the left</figcaption></figure>
 <figure><img src="img/talk-top_tweed-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
 </div>
-<p class="small muted">Standing, both openings are clean. In Talk, the jacket's own colour still comes through the lower half of the shirt front as one or two flat shards, at every moment of the clip, with two bones or four. The shards are smaller than the hook-shaped one before the patch. At Talk 3 a pinpoint dark speck shows on the upper shirt front of both jackets.</p>
+<p class="small muted">Standing, both openings are clean. In Talk, the jacket's own colour still comes through the lower half of the shirt front at every moment of the clip and from every side: on the Cardigan as a hook-shaped shard and a small notch at the top corner of the opening, on the Tweed Jacket as a thin sliver.</p>
 <h3>The man in Talk (check)</h3><div class="strip">
 <figure><img src="img/talk-top_polo-man-average-mid-talk2.jpg" alt="Polo, average Talk 2" loading="lazy"><figcaption><b>Polo, average</b>Talk 2</figcaption></figure>
 <figure><img src="img/talk-top_polo-man-average-side-talk2.jpg" alt="Polo, average right side" loading="lazy"><figcaption><b>Polo, average</b>right side</figcaption></figure>
@@ -685,10 +682,9 @@ nav.toc a { color: var(--accent); }
 <li><b>The woman's default shoes look like bare feet.</b> In the play-test figures (dark background), the woman's default low flats show the top of the foot and read as bare feet at small size.</li>
 <li><b>Capture names that don't match the frame.</b> <code>09-owned-pack-top-worn</code> shows the Badges tab with the Türkiye badge owned, and the figure in the Mustard T-Shirt, so no pack top is worn. <code>05-unowned-try-on-buy</code> has the preview scrolled away, so the try-on can't be seen. Neither is a game bug; the frames show less than their names say.</li>
 <li><b>Russian Style Pack line is cut off.</b> In the Russian Shop, the Style Pack's contents line ends “Начищенные туфли +”, so the Enamel Badge is cut off by the line limit. English, Turkish and Japanese fit.</li>
-<li><b>Tops skinned with two bones on the phone.</b> The Mobile quality level (Android, iPhone) skins with two bones a vertex. Every top is weighted to four, and the art pipeline checks it with four, so the checks do not describe what the phone shows. Two fixes would line them up: skin the proctor with four bones (<code>SkinnedMeshRenderer.quality</code> on the figure, or the Mobile level's skin weights), or fit every top's weights to two bones and check with two. Either one is a decision, so it is left open (<a href="#talk">frames</a>).</li>
-<li><b>A white sliver on the woman's tie in Talk.</b> Still there on the phone. With two bones, the top of the blade folds and a white sliver of shirt shows at the fold, at every moment of Talk, in both builds. With four bones it is gone (<a href="#talk">Talk frames</a>).</li>
-<li><b>Arm between the woman's Polo sleeve and side in Talk.</b> From the front, the Polo's side still covers her right elbow in Talk, so a band of upper arm shows between the short sleeve and the side, in the average and heavy builds, with two bones or four. From the side, the arm passes in front.</li>
-<li><b>Shards in the woman's Cardigan and Tweed openings in Talk.</b> Flat shards of the jacket's colour cross the lower shirt front at every moment of Talk, smaller than before the patch, with two bones or four. A pinpoint dark speck shows on the upper shirt front at Talk 3.</li>
+<li><b>Arm between the woman's Polo sleeve and side in Talk.</b> On the phone's four-bone setting, from the front at Talk 1 and 2, the Polo's right side is drawn over the inside of her upper arm and elbow, so a band of skin shows between the short sleeve and the side, in the average and heavy builds. From the side, the arm passes in front (<a href="#talk">frames</a>).</li>
+<li><b>Shards in the woman's Cardigan and Tweed openings in Talk.</b> On the phone's four-bone setting, the jacket's colour still crosses the lower shirt front at every moment of Talk: a hook-shaped shard and a notch at the top corner on the Cardigan, a thin sliver on the Tweed Jacket (<a href="#talk">frames</a>).</li>
+<li><b>Points at the woman's tie knot in Talk.</b> Close up, two thin red points stick out sideways from the knot under the collar at every moment of Talk, in both builds. They do not show at waist-up distance.</li>
 <li><b>Russia is almost all white.</b> White tee, white trousers, blue sneakers. This follows the rule (every colour from the flag), but it is the plainest pack.</li>
 </ul><p class="small muted">Apart from these, no blank areas, missing textures or obvious clipping showed up at the sizes reviewed, every tee keeps the Issued Shirt's outline in the heavy build, and no top shows a bulge at the elbow.</p></section>
 </div>
