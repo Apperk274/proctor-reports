@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-04", "author": "ardakabadayi", "slug": "wardrobe", "change": "Talk gesture: the Polo band, the Cardigan and Tweed shards and the tie knot points are fixed by fix_talk2.py on branch talk-fix2, shown as Blender before/after strips with the other poses."},
   {"date": "2026-12-02", "author": "ardakabadayi", "slug": "wardrobe", "change": "Wardrobe at playtest-followup d6095898: the Talk and heavy-build frames retaken on the phone's four-bone skinning, the tie's sliver and the skinning moved to Fixed after review, and the Polo band and jacket shards still open."},
   {"date": "2026-12-02", "author": "ardakabadayi", "slug": "gameplay-animation-pass", "change": "Dropped pen at playtest-followup d6095898: the pen falls away from the bag and the near hand hands it across, shown for both hands and all three bag placements."},
   {"date": "2026-12-02", "author": "ardakabadayi", "slug": "ui-qa-playthrough", "change": "Playtest fixes (build 4): the empty room as a ring on the Career chart, the notice under a full screen's header, its new wording, and Skip introduction, from playtest-ui-followups 67d026b9."},

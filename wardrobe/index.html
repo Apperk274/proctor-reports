@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wardrobe</title>
-<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch playtest-followup (d6095898): man and woman per item, every top in the heavy build, the woman's tops in the Talk gesture, hair, flag outfits, the Style Pack, supporter items, preset outfits, and what is not yet captured.">
+<meta name="description" content="Every wardrobe item in Exam Supervisor Simulator as it looks in the game on branch playtest-followup (d6095898): man and woman per item, every top in the heavy build, the tops in the Talk gesture (with the second Talk patch on branch talk-fix2), hair, flag outfits, the Style Pack, supporter items, preset outfits, and what is not yet captured.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -185,7 +185,7 @@ nav.toc a { color: var(--accent); }
     <li><b>The watch sits at the wrist.</b> The Wristwatch and the Gold Watch follow the left wrist in Standing, Talk and Warn (<a href="#wrist">see the wrist</a>).</li>
     <li><b>One tap wears an item.</b> Tapping an owned item wears it, and tapping it again takes it off. Tapping an item you don't own lets you try it on, with a Buy button (<a href="#playtest4">see the flow</a>).</li>
     <li><b>No white patches, and heavy arms that taper.</b> The Polo's buttons, the Hoodie's drawstrings and pocket, and the woman's tie no longer show white patches. In the heavy build, the arm is fullest on the upper arm and tapers through the elbow (<a href="#fixed">see the fixes</a>).</li>
-    <li><b>The phone skins the proctor like the art checks.</b> The proctor now uses four bones a vertex on the phone, the same as the art pipeline measures. The white sliver on the woman's tie in Talk is gone, and the Blazer's tie stays under the jacket. Her Polo's side and the Cardigan and Tweed openings still go wrong in Talk (<a href="#talk">see the Talk gesture</a>).</li>
+    <li><b>The phone skins the proctor like the art checks.</b> The proctor now uses four bones a vertex on the phone, the same as the art pipeline measures. The white sliver on the woman's tie in Talk is gone, and the Blazer's tie stays under the jacket. A second Talk patch on branch <code>talk-fix2</code> fixes what four bones left: the band under her Polo sleeve, the shards in her Cardigan and Tweed openings, and the red points beside the tie's knot on both bodies; shown in Blender, not yet in Unity (<a href="#talk">see the Talk gesture</a>).</li>
     <li><b>Pack items stay out of the Wardrobe until you own them.</b> Before you buy a pack, its items appear only in the Shop's Packs tab. Once you own it, they appear in their own sections, marked Owned.</li>
   </ul>
   <div class="cards">
@@ -300,34 +300,27 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/tees-side-woman-average.jpg" alt="Tees from the side, woman, average" loading="lazy"><figcaption><b>Woman, average build</b>side</figcaption></figure>
 <figure><img src="img/tees-side-woman-heavy.jpg" alt="Tees from the side, woman, heavy" loading="lazy"><figcaption><b>Woman, heavy build</b>side</figcaption></figure>
 </div></section>
-<section id="talk"><div class="section-head"><span class="eyebrow">Talk gesture</span><h2>The woman's tops in Talk</h2>
-<p class="muted"><code>fix_talk.py</code> patched five of the woman's tops for the Talk gesture. Each top is shot standing and at four moments of the Talk clip (0.45, 0.9, 1.35 and 1.8 s), on the game's Mobile quality level as on Android and iPhone. That level now skins the proctor with four bones a vertex, as the art pipeline (<code>fix_talk.py</code>, <code>check_wardrobe.py</code>) measures it: the capture log reads <code>quality Mobile, skinWeights FourBones</code>, and every frame matches the same frame forced to four bones pixel for pixel.</p></div>
-<div class="callout"><p><b>What the phone shows now.</b> The tie's white sliver is gone and the Blazer's V is clean. The Polo's right side and the Cardigan and Tweed openings still go wrong in Talk; four bones did not change them.</p></div>
-<h3>Shirt &amp; Tie: the upper tie</h3><div class="strip">
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-standing.jpg" alt="Average, standing clear" loading="lazy"><figcaption><b>Average, standing</b>clear</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk1.jpg" alt="Average, Talk 1 no white" loading="lazy"><figcaption><b>Average, Talk 1</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk2.jpg" alt="Average, Talk 2 no white" loading="lazy"><figcaption><b>Average, Talk 2</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk3.jpg" alt="Average, Talk 3 no white" loading="lazy"><figcaption><b>Average, Talk 3</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-average-tie-talk4.jpg" alt="Average, Talk 4 no white" loading="lazy"><figcaption><b>Average, Talk 4</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-standing.jpg" alt="Heavy, standing clear" loading="lazy"><figcaption><b>Heavy, standing</b>clear</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk1.jpg" alt="Heavy, Talk 1 no white" loading="lazy"><figcaption><b>Heavy, Talk 1</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk2.jpg" alt="Heavy, Talk 2 no white" loading="lazy"><figcaption><b>Heavy, Talk 2</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk3.jpg" alt="Heavy, Talk 3 no white" loading="lazy"><figcaption><b>Heavy, Talk 3</b>no white</figcaption></figure>
-<figure><img src="img/talk-top_shirt_tie-woman-heavy-tie-talk4.jpg" alt="Heavy, Talk 4 no white" loading="lazy"><figcaption><b>Heavy, Talk 4</b>no white</figcaption></figure>
-</div><p class="small muted">No white shows on the tie at any moment of Talk, in either build. Close up, two thin red points stick out sideways from the knot under the collar in Talk; they do not show at waist-up distance.</p>
-<h3>Polo: her right side</h3><div class="strip">
-<figure><img src="img/talk-top_polo-woman-average-mid-standing.jpg" alt="Average, standing front" loading="lazy"><figcaption><b>Average, standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-average-mid-talk1.jpg" alt="Average, Talk 1 front" loading="lazy"><figcaption><b>Average, Talk 1</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-average-mid-talk2.jpg" alt="Average, Talk 2 front" loading="lazy"><figcaption><b>Average, Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-average-side-talk1.jpg" alt="Average, Talk 1 right side" loading="lazy"><figcaption><b>Average, Talk 1</b>right side</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-average-side-talk3.jpg" alt="Average, Talk 3 right side" loading="lazy"><figcaption><b>Average, Talk 3</b>right side</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-mid-standing.jpg" alt="Heavy, standing front" loading="lazy"><figcaption><b>Heavy, standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-mid-talk1.jpg" alt="Heavy, Talk 1 front" loading="lazy"><figcaption><b>Heavy, Talk 1</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-mid-talk2.jpg" alt="Heavy, Talk 2 front" loading="lazy"><figcaption><b>Heavy, Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-side-talk1.jpg" alt="Heavy, Talk 1 right side" loading="lazy"><figcaption><b>Heavy, Talk 1</b>right side</figcaption></figure>
-<figure><img src="img/talk-top_polo-woman-heavy-side-talk3.jpg" alt="Heavy, Talk 3 right side" loading="lazy"><figcaption><b>Heavy, Talk 3</b>right side</figcaption></figure>
-</div><p class="small muted">From the side, her arm passes in front of the Polo. From the front, at Talk 1 and 2 the Polo's right side is drawn over the inside of her upper arm and elbow, so a band of skin shows between the sleeve's hem and the side, in both builds. It is the same with four bones as it was with two.</p>
-<h3 id="talk-blazer">Blazer, heavy: the bottom of the V</h3><div class="strip">
+<section id="talk"><div class="section-head"><span class="eyebrow">Talk gesture</span><h2>The tops in Talk</h2>
+<p class="muted">With the proctor skinned with four bones a vertex, three things still went wrong in Talk: a band of skin under the woman's Polo sleeve, shards of the jacket in the woman's Cardigan and Tweed openings, and thin red points beside the tie's knot. A second patch, <code>fix_talk2.py</code> on branch <code>talk-fix2</code> (not merged yet), fixes all three in the art. The strips below are Blender renders with four bones a vertex, as the phone now skins the proctor: standing, then the same four moments of the Talk clip as before (0.45, 0.9, 1.35 and 1.8 s), before the patch (top row) and after it (bottom row). They have not yet been captured in Unity.</p></div>
+<div class="callout"><p><b>After <code>fix_talk2.py</code>.</b> The arm passes in front of the Polo's side, the Cardigan and Tweed openings show only the shirt, and the knot keeps its shape on the man and the woman. Standing, walking, inspecting and warning look as before (<a href="#talk-regress">other poses</a>). The art checks (<code>check_wardrobe.py</code>) all pass, as they did before the patch.</p></div>
+<h3>Polo: her right side</h3>
+<p class="small muted">The Polo's side, under the arm, carries some of the arm's weight, and the first patch only took in the part that carries none. In Talk, the arm passed inside that part, so the side was drawn over her upper arm and elbow, worst in the heavy build. The side is now taken in there too, never closer than 4 mm to the body. Late in the clip (Talk 4) a small light facet still shows in the armpit, as it did before.</p>
+<figure class="wide-fig"><img src="img/talkfix-talk-polo-woman-avg.jpg" alt="Woman, average." loading="lazy"><figcaption><b>Woman, average.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-polo-woman-heavy.jpg" alt="Woman, heavy." loading="lazy"><figcaption><b>Woman, heavy.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<h3>Cardigan and Tweed Jacket: the opening</h3>
+<p class="small muted">The jacket's shell runs on behind the shirt front. Its faces are large, so even with the shell's weights the pieces in front of it did not follow it exactly, and in Talk the shell came 1 to 6 mm through the shirt front: a hook-shaped shard on the Cardigan, a thin sliver on the Tweed Jacket. The hidden part of the shell is now pushed back behind the pieces, by up to 12 mm, easing in from its edges so the openings, seams and hems stay where they were. The jagged lower point of the Cardigan's V is its shape at rest too, not a shard.</p>
+<figure class="wide-fig"><img src="img/talkfix-talk-cardigan-woman-avg.jpg" alt="Cardigan, woman, average." loading="lazy"><figcaption><b>Cardigan, woman, average.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-cardigan-woman-heavy.jpg" alt="Cardigan, woman, heavy." loading="lazy"><figcaption><b>Cardigan, woman, heavy.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-tweed-woman-avg.jpg" alt="Tweed Jacket, woman, average." loading="lazy"><figcaption><b>Tweed Jacket, woman, average.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-tweed-woman-heavy.jpg" alt="Tweed Jacket, woman, heavy." loading="lazy"><figcaption><b>Tweed Jacket, woman, heavy.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<p class="small muted">The man's Cardigan and Tweed Jacket show nothing through the opening in Talk, in either build, and are unchanged.</p>
+<h3>Shirt &amp; Tie: the knot</h3>
+<p class="small muted">The knot's vertices carried the shoulders' weights in mirror image side by side (more left shoulder on one, more right on its neighbour 2 mm away), so when Talk brings the shoulders forward the knot tore into thin red points up to 2 to 3 cm long, on the woman and on the man. The knot now moves as one piece, with one symmetric set of weights, and the blade below blends back to its own. Standing, the knot looks as it did. The Blazer's tie has no such points.</p>
+<figure class="wide-fig"><img src="img/talkfix-talk-shirt_tie-woman-avg.jpg" alt="Woman, average." loading="lazy"><figcaption><b>Woman, average.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-shirt_tie-woman-heavy.jpg" alt="Woman, heavy." loading="lazy"><figcaption><b>Woman, heavy.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-shirt_tie-man-avg.jpg" alt="Man, average." loading="lazy"><figcaption><b>Man, average.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-talk-shirt_tie-man-heavy.jpg" alt="Man, heavy." loading="lazy"><figcaption><b>Man, heavy.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<h3 id="talk-blazer">Blazer, heavy: the bottom of the V (Unity, d6095898)</h3><div class="strip">
 <figure><img src="img/talk-top_blazer-woman-heavy-v-standing.jpg" alt="Standing no red below the V" loading="lazy"><figcaption><b>Standing</b>no red below the V</figcaption></figure>
 <figure><img src="img/talk-top_blazer-woman-heavy-v-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
 <figure><img src="img/talk-top_blazer-woman-heavy-v-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
@@ -336,26 +329,14 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/talk-top_blazer-woman-heavy-v34-talk2.jpg" alt="Talk 2 from the right" loading="lazy"><figcaption><b>Talk 2</b>from the right</figcaption></figure>
 <figure><img src="img/talk-top_blazer-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
 </div><p class="small muted">No red shows below the V, standing or in Talk. Below the point of the V a thin white tip of the shirt shows, and late in the clip (Talk 4) the fronts part so the white runs a few centimetres towards the button. At Talk 2 a pinpoint navy speck shows on the lower tie.</p>
-<h3>Cardigan, heavy: the opening</h3><div class="strip">
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-standing.jpg" alt="Standing front" loading="lazy"><figcaption><b>Standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk3.jpg" alt="Talk 3 front" loading="lazy"><figcaption><b>Talk 3</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open-talk4.jpg" alt="Talk 4 front" loading="lazy"><figcaption><b>Talk 4</b>front</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-open34l-talk3.jpg" alt="Talk 3 from the left" loading="lazy"><figcaption><b>Talk 3</b>from the left</figcaption></figure>
-<figure><img src="img/talk-top_cardigan-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
-</div>
-<h3>Tweed Jacket, heavy: the opening</h3><div class="strip">
-<figure><img src="img/talk-top_tweed-woman-heavy-open-standing.jpg" alt="Standing front" loading="lazy"><figcaption><b>Standing</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk1.jpg" alt="Talk 1 front" loading="lazy"><figcaption><b>Talk 1</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk2.jpg" alt="Talk 2 front" loading="lazy"><figcaption><b>Talk 2</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk3.jpg" alt="Talk 3 front" loading="lazy"><figcaption><b>Talk 3</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open-talk4.jpg" alt="Talk 4 front" loading="lazy"><figcaption><b>Talk 4</b>front</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-open34l-talk3.jpg" alt="Talk 3 from the left" loading="lazy"><figcaption><b>Talk 3</b>from the left</figcaption></figure>
-<figure><img src="img/talk-top_tweed-woman-heavy-mid-talk2.jpg" alt="Talk 2 waist up" loading="lazy"><figcaption><b>Talk 2</b>waist up</figcaption></figure>
-</div>
-<p class="small muted">Standing, both openings are clean. In Talk, the jacket's own colour still comes through the lower half of the shirt front at every moment of the clip and from every side: on the Cardigan as a hook-shaped shard and a small notch at the top corner of the opening, on the Tweed Jacket as a thin sliver.</p>
-<h3>The man in Talk (check)</h3><div class="strip">
+<h3 id="talk-regress">Other poses: idle, walk, inspect, warn</h3>
+<p class="small muted">Each patched top in the average and heavy builds, before (top row) and after (bottom row), in Blender at the Wardrobe preview's angle. The Polo is a little closer to her waist; otherwise nothing changes.</p>
+<figure class="wide-fig"><img src="img/talkfix-regress-polo-woman.jpg" alt="Polo, woman." loading="lazy"><figcaption><b>Polo, woman.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-regress-cardigan-woman.jpg" alt="Cardigan, woman." loading="lazy"><figcaption><b>Cardigan, woman.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-regress-tweed-woman.jpg" alt="Tweed Jacket, woman." loading="lazy"><figcaption><b>Tweed Jacket, woman.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-regress-shirt_tie-woman.jpg" alt="Shirt &amp; Tie, woman." loading="lazy"><figcaption><b>Shirt &amp; Tie, woman.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<figure class="wide-fig"><img src="img/talkfix-regress-shirt_tie-man.jpg" alt="Shirt &amp; Tie, man." loading="lazy"><figcaption><b>Shirt &amp; Tie, man.</b> Blender, four bones a vertex, the Wardrobe preview's light. Top row before <code>fix_talk2.py</code>, bottom row after.</figcaption></figure>
+<h3>The man in Talk (Unity, d6095898)</h3><div class="strip">
 <figure><img src="img/talk-top_polo-man-average-mid-talk2.jpg" alt="Polo, average Talk 2" loading="lazy"><figcaption><b>Polo, average</b>Talk 2</figcaption></figure>
 <figure><img src="img/talk-top_polo-man-average-side-talk2.jpg" alt="Polo, average right side" loading="lazy"><figcaption><b>Polo, average</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_blazer-man-average-mid-talk2.jpg" alt="Blazer, average Talk 2" loading="lazy"><figcaption><b>Blazer, average</b>Talk 2</figcaption></figure>
@@ -364,7 +345,7 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/talk-top_polo-man-heavy-side-talk2.jpg" alt="Polo, heavy right side" loading="lazy"><figcaption><b>Polo, heavy</b>right side</figcaption></figure>
 <figure><img src="img/talk-top_blazer-man-heavy-mid-talk2.jpg" alt="Blazer, heavy Talk 2" loading="lazy"><figcaption><b>Blazer, heavy</b>Talk 2</figcaption></figure>
 <figure><img src="img/talk-top_blazer-man-heavy-side-talk2.jpg" alt="Blazer, heavy right side" loading="lazy"><figcaption><b>Blazer, heavy</b>right side</figcaption></figure>
-</div><p class="small muted">The patch does not touch the man's tops. His Polo and Blazer hold their shape through Talk in both builds, the arm passes in front of the Polo, and the Blazer's V shows the shirt and tie cleanly.</p></section>
+</div><p class="small muted">His Polo and Blazer hold their shape through Talk in both builds, the arm passes in front of the Polo, and the Blazer's V shows the shirt and tie cleanly. Neither is touched by either patch.</p></section>
 <section id="heavy"><div class="section-head"><span class="eyebrow">Build · heavy</span><h2>Every top in the heavy build <span class="count">22</span></h2>
 <p class="muted">Each top in the heavy build, waist up from the front, so the arms' outline shows: the bare arm under the tees, the sleeve over it elsewhere. The arm is fullest on the upper arm and tapers through the elbow. Below, every top mid-gesture (Talk), with the elbow bent.</p></div>
 <h3>Man, standing</h3><div class="strip">
@@ -439,7 +420,7 @@ nav.toc a { color: var(--accent); }
 <figure><img src="img/heavy-talk-top_ru_flag-man.jpg" alt="Russia Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Russia Tee</b>Talk</figcaption></figure>
 <figure><img src="img/heavy-talk-top_jp_flag-man.jpg" alt="Japan Tee, heavy, man, Talk" loading="lazy"><figcaption><b>Japan Tee</b>Talk</figcaption></figure>
 </div>
-<h3>Woman, Talk gesture</h3><div class="strip">
+<h3>Woman, Talk gesture</h3><p class="small muted">Unity at d6095898. The Polo, Shirt &amp; Tie, Cardigan and Tweed Jacket here predate <code>fix_talk2.py</code>; see <a href="#talk">the Talk gesture</a> for them after it.</p><div class="strip">
 <figure><img src="img/heavy-talk-top_issued-woman.jpg" alt="Issued Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Issued Shirt</b>Talk</figcaption></figure>
 <figure><img src="img/heavy-talk-top_tee_white-woman.jpg" alt="White T-Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>White T-Shirt</b>Talk</figcaption></figure>
 <figure><img src="img/heavy-talk-top_tee_mustard-woman.jpg" alt="Mustard T-Shirt, heavy, woman, Talk" loading="lazy"><figcaption><b>Mustard T-Shirt</b>Talk</figcaption></figure>
@@ -682,8 +663,7 @@ nav.toc a { color: var(--accent); }
 <li><b>The woman's default shoes look like bare feet.</b> In the play-test figures (dark background), the woman's default low flats show the top of the foot and read as bare feet at small size.</li>
 <li><b>Capture names that don't match the frame.</b> <code>09-owned-pack-top-worn</code> shows the Badges tab with the Türkiye badge owned, and the figure in the Mustard T-Shirt, so no pack top is worn. <code>05-unowned-try-on-buy</code> has the preview scrolled away, so the try-on can't be seen. Neither is a game bug; the frames show less than their names say.</li>
 <li><b>Russian Style Pack line is cut off.</b> In the Russian Shop, the Style Pack's contents line ends “Начищенные туфли +”, so the Enamel Badge is cut off by the line limit. English, Turkish and Japanese fit.</li>
-<li><b>Arm between the woman's Polo sleeve and side in Talk.</b> On the phone's four-bone setting, from the front at Talk 1 and 2, the Polo's right side is drawn over the inside of her upper arm and elbow, so a band of skin shows between the short sleeve and the side, in the average and heavy builds. From the side, the arm passes in front (<a href="#talk">frames</a>).</li>
-<li><b>Shards in the woman's Cardigan and Tweed openings in Talk.</b> On the phone's four-bone setting, the jacket's colour still crosses the lower shirt front at every moment of Talk: a hook-shaped shard and a notch at the top corner on the Cardigan, a thin sliver on the Tweed Jacket (<a href="#talk">frames</a>).</li>
+<li><b>The Talk fixes are not yet seen in Unity.</b> The Polo band, the jacket shards and the knot points are fixed in the art on branch <code>talk-fix2</code> and shown in Blender with four bones a vertex. The Unity frames of those tops in the heavy build's Talk strip above predate that patch (<a href="#talk">Blender frames</a>).</li>
 <li><b>Points at the woman's tie knot in Talk.</b> Close up, two thin red points stick out sideways from the knot under the collar at every moment of Talk, in both builds. They do not show at waist-up distance.</li>
 <li><b>Russia is almost all white.</b> White tee, white trousers, blue sneakers. This follows the rule (every colour from the flag), but it is the plainest pack.</li>
 </ul><p class="small muted">Apart from these, no blank areas, missing textures or obvious clipping showed up at the sizes reviewed, every tee keeps the Issued Shirt's outline in the heavy build, and no top shows a bulge at the elbow.</p></section>
